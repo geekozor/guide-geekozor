@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guide Geekozor : les jeux excellents et irréprochables</title>
+  <meta name="description" content="Le guide qui donne des étoiles aux jeux excellents et irréprochables le jour où les joueurs paient.">
+  <meta name="theme-color" content="#0f1115">
+  <meta property="og:title" content="Guide Geekozor : les jeux excellents et irréprochables">
+  <meta property="og:description" content="Le guide qui donne des étoiles aux jeux excellents et irréprochables le jour où les joueurs paient.">
+  <meta property="og:image" content="https://geekozor.github.io/guide-geekozor/icons/partage.png">
+  <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body data-page="accueil">
+  <header class="haut"><img src="icons/symbole-couleur.svg" alt=""><a href="./">Guide Geekozor</a></header>
+  <main>
+    <h1>Le Guide Geekozor</h1>
+    <p><strong>Si j'achète ce jeu aujourd'hui, est-ce que je me fais avoir ?</strong></p>
+    <div class="carte">
+      <p style="margin:0">⭐ Une étoile pour les jeux <strong>excellents</strong>, selon la presse et les acheteurs vérifiés.<br>
+      ✅ Et <strong>irréprochables le jour de la sortie</strong> : 7 critères, tous éliminatoires.<br>
+      👑 L'étoile reste rare, et chaque verdict est sourcé et daté.</p>
+    </div>
+  <nav class="liens"><a href="./">Les jeux</a><a href="charte.html?courte">Le guide en une page</a><a href="charte.html">La charte complète</a><a href="journal.html">Corrections et évolutions</a></nav>
+    <input type="search" id="recherche" placeholder="Rechercher un jeu" aria-label="Rechercher un jeu">
+    <div class="filtres" role="group" aria-label="Filtrer par verdict">
+      <button data-f="tous" aria-pressed="true">Tous</button>
+      <button data-f="etoile" aria-pressed="false">⭐ Étoilés</button>
+      <button data-f="sans_etoile" aria-pressed="false">Sans étoile</button>
+      <button data-f="en_attente" aria-pressed="false">En attente</button>
+      <button data-f="donnees_insuffisantes" aria-pressed="false">Données insuffisantes</button>
+    </div>
+    <div id="liste"></div>
+    <p class="rappel">Un jeu sans étoile n'est pas forcément un mauvais jeu.</p>
+  </main>
+</body>
+</html>

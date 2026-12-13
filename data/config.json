@@ -1,0 +1,37 @@
+{
+  "annee": 2026,
+  "prix_reference_eur": 80,
+  "bon_plan_max_eur": 50,
+  "min_critiques_presse": 10,
+  "min_avis_joueurs": 100,
+  "paliers_prix": [
+    { "jusqua_eur": 80,    "seuils": [85, 90, 95] },
+    { "jusqua_eur": 90,    "seuils": [90, 95, 100] },
+    { "jusqua_eur": 99.99, "seuils": [95, 100, null] }
+  ],
+  "statuts": {
+    "etoile": "Étoilé",
+    "sans_etoile": "Sans étoile",
+    "en_attente": "En attente",
+    "donnees_insuffisantes": "Données insuffisantes"
+  },
+  "criteres": {
+    "1_promesses": "Tient ses promesses",
+    "2_jouable": "Jouable",
+    "3_complet": "Complet",
+    "4_monetisation": "Monétisation honnête",
+    "5_prix": "Prix juste",
+    "6_respect": "Respect du joueur",
+    "7_qualite": "Reconnu de qualité"
+  },
+  "statuts_critere": {
+    "valide": "Validé",
+    "manquement": "Manquement établi",
+    "donnees_insuffisantes": "Données insuffisantes"
+  },
+  "distinctions": {
+    "bon_plan": "Bon Plan",
+    "boite_complete": "Boîte complète",
+    "redemption": "Rédemption"
+  }
+}
