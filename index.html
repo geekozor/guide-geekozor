@@ -3,38 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Guide Geekozor : les jeux excellents et irréprochables</title>
-  <meta name="description" content="Le guide qui donne des étoiles aux jeux excellents et irréprochables le jour où les joueurs paient.">
+  <title>Guide Geekozor : en construction</title>
+  <meta name="description" content="Le Guide Geekozor arrive bientôt.">
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0f1115">
-  <meta property="og:title" content="Guide Geekozor : les jeux excellents et irréprochables">
-  <meta property="og:description" content="Le guide qui donne des étoiles aux jeux excellents et irréprochables le jour où les joueurs paient.">
+  <meta property="og:title" content="Guide Geekozor : en construction 🚧">
+  <meta property="og:description" content="Le Guide Geekozor arrive bientôt.">
   <meta property="og:image" content="https://geekozor.github.io/guide-geekozor/icons/partage.png">
   <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="guide.css">
-  <script src="guide.js" defer></script>
+  <style>
+    @font-face { font-family: "Space Grotesk"; src: url(fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+    * { box-sizing: border-box; margin: 0; }
+    body { min-height: 100svh; display: grid; place-items: center; background: #0f1115; color: #e9ecf1; font-family: "Space Grotesk", system-ui, sans-serif; text-align: center; padding: 24px 16px; overflow: hidden; }
+    .bande { position: fixed; left: -10%; width: 120%; height: 34px; background: repeating-linear-gradient(-45deg, #ffd34d 0 24px, #111 24px 48px); background-size: 68px 34px; animation: defile 1.2s linear infinite; box-shadow: 0 0 30px #ffd34d55; }
+    .bande.h { top: 6%; transform: rotate(-4deg); }
+    .bande.b { bottom: 6%; transform: rotate(3deg); animation-direction: reverse; }
+    @keyframes defile { to { background-position: 68px 0; } }
+    .scene { position: relative; width: 180px; height: 150px; margin: 0 auto 18px; }
+    .logo { position: absolute; left: 50%; top: 50%; width: 92px; translate: -50% -50%; animation: saute 1.4s ease-in-out infinite; filter: drop-shadow(0 0 24px #8a3cff99); }
+    @keyframes saute { 50% { transform: translateY(-14px) rotate(-6deg); } }
+    .roue { position: absolute; font-size: 56px; line-height: 1; animation: tourne 4s linear infinite; }
+    .roue.a { left: 0; bottom: 0; }
+    .roue.b { right: 4px; top: 0; font-size: 40px; animation-direction: reverse; animation-duration: 3s; }
+    @keyframes tourne { to { transform: rotate(1turn); } }
+    .marteau { position: absolute; right: 0; bottom: 8px; font-size: 40px; transform-origin: 80% 80%; animation: tape .7s ease-in infinite alternate; }
+    @keyframes tape { from { transform: rotate(-35deg); } to { transform: rotate(15deg); } }
+    h1 { font-size: clamp(2rem, 8vw, 3.4rem); letter-spacing: -.03em; line-height: 1;
+      background: linear-gradient(100deg, #ffe58a, #e6961a 40%, #ffe58a 60%, #e6961a); background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: brille 4s linear infinite; }
+    @keyframes brille { to { background-position: -250% 0; } }
+    p { color: #9aa3b2; margin: 12px auto 22px; max-width: 30ch; font-size: 1.05rem; }
+    .barre { width: min(320px, 80vw); height: 12px; margin: 0 auto; border-radius: 99px; background: #181b22; border: 1px solid #262a34; overflow: hidden; }
+    .barre span { display: block; height: 100%; width: 40%; border-radius: 99px; background: linear-gradient(90deg, #2ec8ff, #8a3cff); animation: charge 2.2s ease-in-out infinite; }
+    @keyframes charge { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    a { display: inline-block; margin-top: 26px; color: #2ec8ff; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
 </head>
-<body data-page="accueil">
-  <header class="haut"><img src="icons/symbole-couleur.svg" alt=""><a href="./">Guide Geekozor</a></header>
+<body>
+  <div class="bande h" aria-hidden="true"></div><div class="bande b" aria-hidden="true"></div>
   <main>
-    <h1>Le Guide Geekozor</h1>
-    <p><strong>Si j'achète ce jeu aujourd'hui, est-ce que je me fais avoir ?</strong></p>
-    <div class="carte">
-      <p style="margin:0">⭐ Une étoile pour les jeux <strong>excellents</strong>, selon la presse et les acheteurs vérifiés.<br>
-      ✅ Et <strong>irréprochables le jour de la sortie</strong> : 7 critères, tous éliminatoires.<br>
-      👑 L'étoile reste rare, et chaque verdict est sourcé et daté.</p>
+    <div class="scene" aria-hidden="true">
+      <span class="roue a">⚙️</span><span class="roue b">⚙️</span>
+      <img class="logo" src="icons/symbole-couleur.svg" alt="">
+      <span class="marteau">🔨</span>
     </div>
-  <nav class="liens"><a href="./">Les jeux</a><a href="charte.html?courte">Le guide en une page</a><a href="charte.html">La charte complète</a><a href="journal.html">Corrections et évolutions</a></nav>
-    <input type="search" id="recherche" placeholder="Rechercher un jeu" aria-label="Rechercher un jeu">
-    <div class="filtres" role="group" aria-label="Filtrer par verdict">
-      <button data-f="tous" aria-pressed="true">Tous</button>
-      <button data-f="etoile" aria-pressed="false">⭐ Étoilés</button>
-      <button data-f="sans_etoile" aria-pressed="false">Sans étoile</button>
-      <button data-f="en_attente" aria-pressed="false">En attente</button>
-      <button data-f="donnees_insuffisantes" aria-pressed="false">Données insuffisantes</button>
-    </div>
-    <div id="liste"></div>
-    <p class="rappel">Un jeu sans étoile n'est pas forcément un mauvais jeu.</p>
+    <h1>Le guide arrive bientôt</h1>
+    <p>Le Roi prépare ses étoiles. Reviens vite ! 👑</p>
+    <div class="barre" role="progressbar" aria-label="En construction"><span></span></div>
+    <a href="/accueil/">← Retour à l'accueil</a>
   </main>
 </body>
 </html>
