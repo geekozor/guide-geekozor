@@ -3,55 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Guide Geekozor : en construction</title>
+  <title>Guide Geekozor : bientôt</title>
   <meta name="description" content="Le Guide Geekozor arrive bientôt.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0f1115">
-  <meta property="og:title" content="Guide Geekozor : en construction 🚧">
-  <meta property="og:description" content="Le Guide Geekozor arrive bientôt.">
+  <meta name="theme-color" content="#08080a">
+  <meta property="og:title" content="Le Guide Geekozor arrive bientôt">
+  <meta property="og:description" content="Des étoiles pour les jeux excellents et irréprochables le jour où tu paies.">
   <meta property="og:image" content="https://geekozor.github.io/guide-geekozor/icons/partage.png">
   <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face { font-family: "Space Grotesk"; src: url(fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+    :root { --fond: #08080a; --texte: #f4f1ea; --doux: #8b8a92; --trait: rgba(255,255,255,.09); --or: #d9b46a; --or-clair: #f3dfae; --ease: cubic-bezier(.16, 1, .3, 1); }
     * { box-sizing: border-box; margin: 0; }
-    body { min-height: 100svh; display: grid; place-items: center; background: #0f1115; color: #e9ecf1; font-family: "Space Grotesk", system-ui, sans-serif; text-align: center; padding: 24px 16px; overflow: hidden; }
-    .bande { position: fixed; left: -10%; width: 120%; height: 34px; background: repeating-linear-gradient(-45deg, #ffd34d 0 24px, #111 24px 48px); background-size: 68px 34px; animation: defile 1.2s linear infinite; box-shadow: 0 0 30px #ffd34d55; }
-    .bande.h { top: 6%; transform: rotate(-4deg); }
-    .bande.b { bottom: 6%; transform: rotate(3deg); animation-direction: reverse; }
-    @keyframes defile { to { background-position: 68px 0; } }
-    .scene { position: relative; width: 180px; height: 150px; margin: 0 auto 18px; }
-    .logo { position: absolute; left: 50%; top: 50%; width: 92px; translate: -50% -50%; animation: saute 1.4s ease-in-out infinite; filter: drop-shadow(0 0 24px #8a3cff99); }
-    @keyframes saute { 50% { transform: translateY(-14px) rotate(-6deg); } }
-    .roue { position: absolute; font-size: 56px; line-height: 1; animation: tourne 4s linear infinite; }
-    .roue.a { left: 0; bottom: 0; }
-    .roue.b { right: 4px; top: 0; font-size: 40px; animation-direction: reverse; animation-duration: 3s; }
+    body { min-height: 100svh; background: var(--fond); color: var(--texte); font-family: "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; overflow-x: hidden; }
+    body::before { content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(50vmax 40vmax at 50% 45%, rgba(217,180,106,.10), transparent 60%), radial-gradient(60vmax 40vmax at 10% -10%, rgba(138,60,255,.12), transparent 60%); }
+    body::after { content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 3; opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain 1s steps(4) infinite; }
+    @keyframes grain { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -2%); } }
+
+    .haut, main, .bas { position: relative; z-index: 1; width: min(1180px, 100%); margin: 0 auto; padding-inline: clamp(20px, 5vw, 56px); }
+    .haut, .bas { display: flex; align-items: center; justify-content: space-between; padding-block: 28px; }
+    .marque { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: .02em; color: inherit; text-decoration: none; }
+    .marque img { width: 34px; height: 34px; }
+    .etiquette { font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--doux); }
+
+    main { flex: 1; display: grid; place-items: center; text-align: center; padding-block: 24px; }
+
+    /* L'étoile qui se dessine, entourée d'orbites : le guide « en préparation » */
+    .astre { position: relative; width: clamp(200px, 46vw, 280px); aspect-ratio: 1; margin: 0 auto clamp(28px, 5vh, 48px); }
+    .orbite { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--trait); animation: tourne 18s linear infinite; }
+    .orbite.b { inset: 14%; border-style: dashed; border-color: rgba(217,180,106,.22); animation-duration: 26s; animation-direction: reverse; }
+    .orbite.c { inset: 28%; animation-duration: 12s; }
+    .orbite::after { content: ""; position: absolute; top: -3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--or-clair); box-shadow: 0 0 14px 3px rgba(243,223,174,.6); }
+    .orbite.b::after { background: #8a3cff; box-shadow: 0 0 14px 3px rgba(138,60,255,.6); }
+    .orbite.c::after { background: #2ec8ff; box-shadow: 0 0 14px 3px rgba(46,200,255,.6); }
     @keyframes tourne { to { transform: rotate(1turn); } }
-    .marteau { position: absolute; right: 0; bottom: 8px; font-size: 40px; transform-origin: 80% 80%; animation: tape .7s ease-in infinite alternate; }
-    @keyframes tape { from { transform: rotate(-35deg); } to { transform: rotate(15deg); } }
-    h1 { font-size: clamp(2rem, 8vw, 3.4rem); letter-spacing: -.03em; line-height: 1;
-      background: linear-gradient(100deg, #ffe58a, #e6961a 40%, #ffe58a 60%, #e6961a); background-size: 250% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent; animation: brille 4s linear infinite; }
-    @keyframes brille { to { background-position: -250% 0; } }
-    p { color: #9aa3b2; margin: 12px auto 22px; max-width: 30ch; font-size: 1.05rem; }
-    .barre { width: min(320px, 80vw); height: 12px; margin: 0 auto; border-radius: 99px; background: #181b22; border: 1px solid #262a34; overflow: hidden; }
-    .barre span { display: block; height: 100%; width: 40%; border-radius: 99px; background: linear-gradient(90deg, #2ec8ff, #8a3cff); animation: charge 2.2s ease-in-out infinite; }
-    @keyframes charge { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
-    a { display: inline-block; margin-top: 26px; color: #2ec8ff; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .etoile { position: absolute; inset: 36%; filter: drop-shadow(0 0 18px rgba(217,180,106,.55)); animation: pulse 4s var(--ease) infinite; }
+    .etoile path { fill: none; stroke: url(#or); stroke-width: 1.4; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: trace 4s var(--ease) infinite; }
+    @keyframes trace { 0% { stroke-dashoffset: 100; } 45%, 75% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -100; } }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+
+    .titre .etiquette { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .titre .etiquette::before, .titre .etiquette::after { content: ""; width: 28px; height: 1px; background: var(--or); }
+    h1 { font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 500; line-height: .95; letter-spacing: -.055em; }
+    h1 em { font-style: normal; font-weight: 300;
+      background: linear-gradient(110deg, var(--or) 0%, var(--or-clair) 45%, var(--or) 55%, #a8833f 100%); background-size: 220% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent; animation: reflet 7s var(--ease) infinite; }
+    @keyframes reflet { 0%, 30% { background-position: 100% 0; } 70%, 100% { background-position: -20% 0; } }
+    .devise { margin: 20px auto 0; max-width: 40ch; color: var(--doux); line-height: 1.55; font-size: clamp(1rem, 1.6vw, 1.12rem); }
+
+    .retour { display: inline-flex; align-items: center; gap: 14px; margin-top: clamp(28px, 5vh, 44px); color: var(--texte); text-decoration: none; font-weight: 500; }
+    .fleche { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--trait); transition: all .6s var(--ease); }
+    .fleche svg { width: 16px; height: 16px; transition: transform .6s var(--ease); }
+    .retour:hover .fleche, .retour:focus-visible .fleche { background: var(--or); border-color: var(--or); color: #08080a; }
+    .retour:hover .fleche svg { transform: translateX(-3px); }
+
+    .bas { color: var(--doux); font-size: .82rem; }
+    .entre { opacity: 0; transform: translateY(24px); filter: blur(6px); animation: entre 1.3s var(--ease) forwards; }
+    @keyframes entre { to { opacity: 1; transform: none; filter: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .entre { opacity: 1; transform: none; filter: none; } .etoile path { stroke-dashoffset: 0; } }
   </style>
 </head>
 <body>
-  <div class="bande h" aria-hidden="true"></div><div class="bande b" aria-hidden="true"></div>
+  <header class="haut">
+    <a class="marque entre" href="/accueil/" style="animation-delay:.05s"><img src="icons/symbole-couleur.svg" alt="">Geekozor</a>
+    <span class="etiquette entre" style="animation-delay:.15s">Le guide</span>
+  </header>
+
   <main>
-    <div class="scene" aria-hidden="true">
-      <span class="roue a">⚙️</span><span class="roue b">⚙️</span>
-      <img class="logo" src="icons/symbole-couleur.svg" alt="">
-      <span class="marteau">🔨</span>
+    <div>
+      <div class="astre entre" style="animation-delay:.2s" aria-hidden="true">
+        <span class="orbite"></span><span class="orbite b"></span><span class="orbite c"></span>
+        <svg class="etoile" viewBox="0 0 24 24">
+          <defs><linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dfae"/><stop offset="1" stop-color="#a8833f"/></linearGradient></defs>
+          <path pathLength="100" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/>
+        </svg>
+      </div>
+      <section class="titre">
+        <p class="etiquette entre" style="animation-delay:.35s">En préparation</p>
+        <h1 class="entre" style="animation-delay:.45s">Le guide<br><em>arrive bientôt.</em></h1>
+        <p class="devise entre" style="animation-delay:.6s">Des étoiles pour les jeux excellents et irréprochables le jour où tu paies. Le Roi peaufine ses verdicts.</p>
+      </section>
+      <a class="retour entre" style="animation-delay:.75s" href="/accueil/">
+        <span class="fleche"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 8H2M7 3L2 8l5 5"/></svg></span>
+        Retour à l'accueil
+      </a>
     </div>
-    <h1>Le guide arrive bientôt</h1>
-    <p>Le Roi prépare ses étoiles. Reviens vite ! 👑</p>
-    <div class="barre" role="progressbar" aria-label="En construction"><span></span></div>
-    <a href="/accueil/">← Retour à l'accueil</a>
   </main>
+
+  <footer class="bas entre" style="animation-delay:.9s"><span>© Geekozor</span><span class="etiquette">Bientôt</span></footer>
 </body>
 </html>
