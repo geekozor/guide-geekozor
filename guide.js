@@ -12,17 +12,14 @@ const voirBrouillons = params.has('brouillon');
 // Verdict affiché en texte : les étoiles ont toujours un libellé lisible par les lecteurs d'écran
 function verdict(jeu, config) {
   if (jeu.statut === 'etoile') {
-    const n = jeu.etoiles || 1;
-    return `<span class="v-etoile" role="img" aria-label="${n} étoile${n > 1 ? 's' : ''}">${'⭐'.repeat(n)}</span>`;
+    const n = jeu.etoiles || 1, type = config.types_etoile[jeu.type_etoile] || 'Étoile';
+    // Or ou argent : dit en toutes lettres, jamais seulement par la couleur
+    return `<span class="v-etoile ${esc(jeu.type_etoile || '')}" role="img" aria-label="${n} ${esc(type.toLowerCase())}${n > 1 ? ' (' + n + ' étoiles)' : ''}">${'★'.repeat(n)}</span>`
+      + (jeu.type_etoile ? `<span class="type-etoile">${esc(type)}</span>` : '');
   }
   return `<span class="v-${esc(jeu.statut)}">${esc(config.statuts[jeu.statut] || jeu.statut)}</span>`;
 }
 
-// Seuil de la charte selon le prix de l'édition standard ; null = aucune étoile possible
-function seuil(prix, config) {
-  const palier = config.paliers_prix.find((p) => prix <= p.jusqua_eur);
-  return palier ? palier.seuils : null;
-}
 
 // ---------- Markdown (juste ce dont les chartes ont besoin : titres, listes, tableaux, gras, liens) ----------
 const slug = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -107,17 +104,18 @@ const pages = {
     catch { zone.innerHTML = '<p>Jeu introuvable.</p>'; return; }
     if (!j.publie && !voirBrouillons) { zone.innerHTML = '<p>Cette fiche n\'est pas encore publiée.</p>'; return; }
     document.title = `${j.titre} : ${j.statut === 'etoile' ? j.etoiles + ' étoile(s)' : config.statuts[j.statut]} | Guide Geekozor`;
+    const seuils = config.seuils_niveaux;
+    const tropCher = j.prix_standard_eur >= config.prix_max_etoile_eur;
 
-    const s = seuil(j.prix_standard_eur, config);
-    const crit = Object.entries(config.criteres).map(([cle, nom]) => {
-      const c = j.criteres?.[cle] || { statut: 'donnees_insuffisantes' };
+    const crit = Object.entries(config.eliminatoires).map(([cle, nom]) => {
+      const c = j.eliminatoires?.[cle] || { statut: 'a_verifier' };
       const preuves = (c.preuves || []).map((p) => `<li>${lien(p.url, p.note || p.url)} <span class="doux">(${date(p.date)})</span></li>`).join('');
-      return `<div class="critere"><div><strong>${cle[0]}. ${esc(nom)}</strong> · <span class="etat e-${esc(c.statut)}">${esc(config.statuts_critere[c.statut] || c.statut)}</span></div>
+      return `<div class="critere"><div><strong>${cle[0]}. ${esc(nom)}</strong> · <span class="etat e-${esc(c.statut)}">${esc(config.statuts_eliminatoire[c.statut] || c.statut)}</span></div>
         ${c.texte ? `<div>${esc(c.texte)}</div>` : ''}${preuves ? `<ul class="preuves">${preuves}</ul>` : ''}</div>`;
     }).join('');
     const notes = (liste, presse) => liste?.length ? `<table><thead><tr><th>Plateforme</th><th>Source</th><th>Note</th><th>${presse ? 'Critiques' : 'Avis'}</th><th>Relevé le</th></tr></thead><tbody>`
       + liste.map((n) => `<tr><td>${esc(n.plateforme)}</td><td>${esc(n.source)}</td><td>${presse ? esc(n.note) + '/100' : `${esc(n.mesure)} → ${esc(n.sur_100)}/100`}</td><td>${esc((presse ? n.nb_critiques : n.nb_avis) ?? 'non relevé')}</td><td>${date(n.date)}</td></tr>`).join('')
-      + '</tbody></table>' : '<p class="doux">Données insuffisantes.</p>';
+      + '</tbody></table>' : '<p class="doux">Pas encore relevé.</p>';
 
     zone.innerHTML = `
       ${j.publie ? '' : '<p class="brouillon">BROUILLON : fiche non publiée</p>'}
@@ -132,13 +130,14 @@ const pages = {
       </section>
       <p class="rappel">Un jeu sans étoile n'est pas forcément un mauvais jeu.</p>
       ${j.offre_actuelle ? `<section class="carte"><h2>Ce que l'acheteur obtient aujourd'hui</h2><p>${esc(j.offre_actuelle)}</p></section>` : ''}
-      <section class="carte"><h2>Les 7 critères</h2>${crit}</section>
-      <section class="carte"><h2>Les notes</h2>
-        <p>Prix de l'édition standard : <strong>${euros(j.prix_standard_eur)}</strong>.
-        Seuil pour une étoile : ${s ? `<strong>${s[0]}/100 en presse et ${s[0]}/100 côté joueurs</strong>, sur chaque plateforme` : '<strong>aucune étoile possible à partir de 100 €</strong>'}.</p>
+      <section class="carte"><h2>Reconnu excellent ?</h2>
+        <p>Il faut au moins <strong>${seuils[0]}/100 en presse et chez les acheteurs vérifiés</strong>, sur chaque plateforme (⭐⭐ : ${seuils[1]}, ⭐⭐⭐ : ${seuils[2]}).<br>
+        Prix de l'édition standard : <strong>${euros(j.prix_standard_eur)}</strong>${tropCher ? ` : <strong>aucune étoile possible à partir de ${config.prix_max_etoile_eur} €</strong>` : ''}.</p>
         <h3>Presse</h3>${notes(j.notes_presse, true)}
         <h3>Acheteurs vérifiés</h3>${notes(j.notes_joueurs, false)}
       </section>
+      <section class="carte"><h2>Les 6 motifs éliminatoires</h2>${crit}</section>
+      ${j.signalements?.length ? `<section class="carte"><h2>Signalé, sans être éliminatoire</h2><ul>${j.signalements.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
       <section class="carte"><h2>Les dates</h2>
         <p>Sortie : <strong>${date(j.dates?.sortie)}</strong><br>Version évaluée : <strong>${esc(j.dates?.etat_evalue || '—')}</strong><br>Publication du verdict : <strong>${date(j.dates?.publication)}</strong></p>
       </section>

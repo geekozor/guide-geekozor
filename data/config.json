@@ -1,37 +1,35 @@
 {
-  "annee": 2026,
-  "prix_reference_eur": 80,
+  "charte": "2.0",
+  "seuils_niveaux": [85, 90, 95],
+  "prix_max_etoile_eur": 100,
   "bon_plan_max_eur": 50,
   "min_critiques_presse": 10,
   "min_avis_joueurs": 100,
-  "paliers_prix": [
-    { "jusqua_eur": 80,    "seuils": [85, 90, 95] },
-    { "jusqua_eur": 90,    "seuils": [90, 95, 100] },
-    { "jusqua_eur": 99.99, "seuils": [95, 100, null] }
-  ],
+  "min_avis_joueurs_secours": 500,
+  "grands_editeurs": ["Sony", "Microsoft", "Nintendo", "EA", "Ubisoft", "Take-Two", "Bandai Namco", "Square Enix", "Capcom", "Sega", "Warner Bros. Games"],
   "statuts": {
     "etoile": "Étoilé",
     "sans_etoile": "Sans étoile",
-    "en_attente": "En attente",
-    "donnees_insuffisantes": "Données insuffisantes"
+    "en_attente": "En attente"
   },
-  "criteres": {
-    "1_promesses": "Tient ses promesses",
-    "2_jouable": "Jouable",
-    "3_complet": "Complet",
-    "4_monetisation": "Monétisation honnête",
-    "5_prix": "Prix juste",
-    "6_respect": "Respect du joueur",
-    "7_qualite": "Reconnu de qualité"
+  "types_etoile": {
+    "or": "Étoile d'or",
+    "argent": "Étoile d'argent"
   },
-  "statuts_critere": {
-    "valide": "Validé",
-    "manquement": "Manquement établi",
-    "donnees_insuffisantes": "Données insuffisantes"
+  "eliminatoires": {
+    "1_casse": "Le jeu sort cassé",
+    "2_contenu_reserve": "Contenu jouable réservé à la précommande ou à une édition plus chère",
+    "3_pay_to_win": "Pay-to-win ou loot boxes payantes",
+    "4_boite": "La boîte ne contient pas le jeu",
+    "5_compte": "Compte ou connexion obligatoire en solo ou en local",
+    "6_serveurs": "Jeu en ligne payant sans solution après la fermeture des serveurs"
+  },
+  "statuts_eliminatoire": {
+    "non_constate": "Non constaté",
+    "constate": "Constaté",
+    "a_verifier": "À vérifier"
   },
   "distinctions": {
-    "bon_plan": "Bon Plan",
-    "boite_complete": "Boîte complète",
-    "redemption": "Rédemption"
+    "bon_plan": "Bon Plan"
   }
 }

@@ -12,28 +12,29 @@ Aucun outil à installer à part Node. On ne touche jamais au HTML.
    ```
    node scripts/verifier.mjs
    ```
-   Elle signale les incohérences (étoile avec un critère en manquement, note sous le seuil, prix ≥ 100 €, preuve sans date…) et met à jour la liste de l'accueil. **Elle ne change jamais ton verdict.**
+   Elle signale les incohérences (étoile avec un motif éliminatoire constaté ou à vérifier, note sous le seuil, prix ≥ 100 €, étoile sans or ni argent, preuve sans date…) et met à jour la liste de l'accueil. **Elle ne change jamais ton verdict.**
 4. Regarde la fiche en local : `jeu.html?id=<id>&brouillon` (le `&brouillon` affiche les fiches non publiées).
 5. Pour publier : `"publie": true` + `dates.publication`, relance la vérification, puis envoie sur GitHub.
 
 **Lien à mettre sous la vidéo :** `https://geekozor.github.io/guide-geekozor/jeux/<id>/`
 (cette page est créée par la vérification, avec le titre et le verdict pour l'aperçu sur les réseaux).
 
-## Les valeurs possibles
+## Les valeurs possibles (charte 2.0)
 
-- `statut` : `etoile`, `sans_etoile`, `en_attente`, `donnees_insuffisantes`
+- `statut` : `etoile`, `sans_etoile`, `en_attente`
 - `etoiles` : 1 à 3 si étoilé, sinon 0
-- `distinctions` : `bon_plan`, `boite_complete`, `redemption`
-- statut d'un critère : `valide`, `manquement`, `donnees_insuffisantes`
+- `type_etoile` : `or` (irréprochable dès la sortie) ou `argent` (corrigé après), seulement si étoilé, sinon `null`
+- `distinctions` : `bon_plan` (étoilé et 50 € ou moins)
+- `eliminatoires` : les 6 motifs (`1_casse`, `2_contenu_reserve`, `3_pay_to_win`, `4_boite`, `5_compte`, `6_serveurs`), chacun `non_constate`, `constate` ou `a_verifier`
+- `signalements` : ce qui est signalé sans être éliminatoire (cosmétiques payants, jeu en avance, pas de version française), une phrase par élément
 - une preuve : `{ "url": "...", "date": "AAAA-MM-JJ", "note": "ce qu'elle montre" }`
-- `historique` : `[{ "date": "AAAA-MM-JJ", "texte": "Étoile retirée : ..." }]`
-- `type_etoile` : laisse `null` (prévu pour d'éventuelles étoiles d'or et d'argent, non affiché)
+- `historique` : `[{ "date": "AAAA-MM-JJ", "texte": "Étoile d'or retirée : ..." }]`
 
-Une valeur que tu n'as pas : laisse vide ou mets `donnees_insuffisantes`. N'invente rien.
+Une valeur que tu n'as pas : laisse vide ou mets `a_verifier` (la fiche reste « En attente »). N'invente rien.
 
 ## Les autres fichiers à modifier
 
-- `data/config.json` : prix de référence, seuils par prix, Bon Plan, minimum d'avis, noms des critères. À revoir chaque année.
+- `data/config.json` : seuils des niveaux (85/90/95), plafond de 100 €, Bon Plan, minimum d'avis, liste des grands éditeurs, noms des motifs. À revoir à chaque nouvelle charte.
 - `charte.md` et `charte-courte.md` : les chartes, affichées telles quelles. La version est lue dans la dernière ligne (`Charte version …`).
 - `data/journal.json` : le journal public, par exemple
   `{ "date": "2027-01-10", "type": "fiche", "id": "gta-6", "titre": "Grand Theft Auto VI", "texte": "Correction de la note PS5." }`

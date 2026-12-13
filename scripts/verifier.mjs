@@ -12,11 +12,6 @@ const SITE = 'https://geekozor.github.io/guide-geekozor/';
 const lireJson = (f) => JSON.parse(readFileSync(join(racine, f), 'utf8'));
 const config = lireJson('data/config.json');
 
-export function seuil(prix) {
-  const palier = config.paliers_prix.find((p) => prix <= p.jusqua_eur);
-  return palier ? palier.seuils : null;
-}
-
 export function verifier(j, fichier) {
   const pb = [];
   const etoile = j.statut === 'etoile';
@@ -25,36 +20,38 @@ export function verifier(j, fichier) {
   if (!j.plateformes?.length) pb.push('aucune plateforme');
   if (!(j.statut in config.statuts)) pb.push(`statut inconnu : "${j.statut}" (possibles : ${Object.keys(config.statuts).join(', ')})`);
   if (etoile && !(j.etoiles >= 1 && j.etoiles <= 3)) pb.push('statut "etoile" mais "etoiles" n\'est pas 1, 2 ou 3');
+  if (etoile && !(j.type_etoile in config.types_etoile)) pb.push(`étoilé : type_etoile doit être ${Object.keys(config.types_etoile).join(' ou ')}`);
   if (!etoile && j.etoiles) pb.push(`statut "${j.statut}" mais etoiles = ${j.etoiles}`);
+  if (!etoile && j.type_etoile) pb.push(`statut "${j.statut}" mais type_etoile = ${j.type_etoile}`);
   if (j.statut === 'sans_etoile' && !j.motifs?.length) pb.push('sans étoile : il faut au moins un motif');
   if (typeof j.prix_standard_eur !== 'number') pb.push('prix_standard_eur manquant');
   if (j.publie && !j.dates?.publication) pb.push('fiche publiée sans date de publication');
   for (const d of j.distinctions || []) if (!(d in config.distinctions)) pb.push(`distinction inconnue : ${d}`);
-  if (j.distinctions?.includes('redemption') && etoile) pb.push('la Rédemption ne va jamais avec une étoile');
-  if ((j.distinctions || []).some((d) => d !== 'redemption') && !etoile) pb.push('Bon Plan / Boîte complète réservés aux jeux étoilés');
+  if (j.distinctions?.includes('bon_plan') && !etoile) pb.push('Bon Plan réservé aux jeux étoilés');
   if (j.distinctions?.includes('bon_plan') && j.prix_standard_eur > config.bon_plan_max_eur) pb.push(`Bon Plan mais prix > ${config.bon_plan_max_eur} €`);
+  if (etoile && j.prix_standard_eur >= config.prix_max_etoile_eur) pb.push(`étoilé alors que le prix (${j.prix_standard_eur} €) interdit toute étoile`);
 
-  for (const cle of Object.keys(config.criteres)) {
-    const c = j.criteres?.[cle];
-    if (!c) { pb.push(`critère manquant : ${cle}`); continue; }
-    if (!(c.statut in config.statuts_critere)) pb.push(`${cle} : statut inconnu "${c.statut}"`);
-    if (etoile && c.statut !== 'valide') pb.push(`étoilé alors que ${cle} est "${c.statut}"`);
-    if (c.statut === 'manquement' && !c.preuves?.length) pb.push(`${cle} : manquement sans preuve`);
+  for (const cle of Object.keys(config.eliminatoires)) {
+    const c = j.eliminatoires?.[cle];
+    if (!c) { pb.push(`motif éliminatoire manquant : ${cle}`); continue; }
+    if (!(c.statut in config.statuts_eliminatoire)) pb.push(`${cle} : statut inconnu "${c.statut}"`);
+    if (etoile && c.statut !== 'non_constate') pb.push(`étoilé alors que ${cle} est "${c.statut}"`);
+    if (c.statut === 'constate' && !c.preuves?.length) pb.push(`${cle} : constaté sans preuve`);
     for (const p of c.preuves || []) if (!/^https?:\/\//.test(p.url || '') || !p.date) pb.push(`${cle} : preuve sans lien ou sans date`);
   }
 
-  const s = seuil(j.prix_standard_eur);
-  if (etoile && !s) pb.push(`étoilé alors que le prix (${j.prix_standard_eur} €) interdit toute étoile`);
-  const mini = s?.[(j.etoiles || 1) - 1];
+  const mini = config.seuils_niveaux[(j.etoiles || 1) - 1];
   for (const n of j.notes_presse || []) {
     if (!n.date || !n.source) pb.push(`note presse ${n.plateforme} : source ou date manquante`);
     if (n.nb_critiques != null && n.nb_critiques < config.min_critiques_presse) pb.push(`note presse ${n.plateforme} : moins de ${config.min_critiques_presse} critiques`);
-    if (etoile && mini != null && n.note < mini) pb.push(`étoilé mais presse ${n.plateforme} = ${n.note} < seuil ${mini}`);
+    if (etoile && n.note < mini) pb.push(`étoilé mais presse ${n.plateforme} = ${n.note} < seuil ${mini}`);
   }
   for (const n of j.notes_joueurs || []) {
     if (!n.date || !n.source) pb.push(`note joueurs ${n.plateforme} : source ou date manquante`);
-    if (n.nb_avis != null && n.nb_avis < config.min_avis_joueurs) pb.push(`note joueurs ${n.plateforme} : moins de ${config.min_avis_joueurs} avis`);
-    if (etoile && mini != null && n.sur_100 < mini) pb.push(`étoilé mais joueurs ${n.plateforme} = ${n.sur_100} < seuil ${mini}`);
+    // Règle de secours (eShop…) : note joueurs Metacritic, 500 avis minimum
+    const minAvis = /metacritic/i.test(n.source || '') ? config.min_avis_joueurs_secours : config.min_avis_joueurs;
+    if (n.nb_avis != null && n.nb_avis < minAvis) pb.push(`note joueurs ${n.plateforme} : moins de ${minAvis} avis`);
+    if (etoile && n.sur_100 < mini) pb.push(`étoilé mais joueurs ${n.plateforme} = ${n.sur_100} < seuil ${mini}`);
   }
   if (etoile) for (const p of j.plateformes || []) {
     if (!j.notes_presse?.some((n) => n.plateforme === p)) pb.push(`étoilé sans note presse pour ${p}`);
@@ -64,7 +61,7 @@ export function verifier(j, fichier) {
 }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const texteVerdict = (j) => j.statut === 'etoile' ? '⭐'.repeat(j.etoiles) + ` (${j.etoiles} étoile${j.etoiles > 1 ? 's' : ''})` : config.statuts[j.statut];
+const texteVerdict = (j) => j.statut === 'etoile' ? '★'.repeat(j.etoiles) + ` (${j.etoiles} ${(config.types_etoile[j.type_etoile] || 'étoile').toLowerCase()})` : config.statuts[j.statut];
 
 function pagePartage(j) {
   const titre = `${j.titre} : ${texteVerdict(j)} | Guide Geekozor`;
@@ -85,8 +82,8 @@ function pagePartage(j) {
 `;
 }
 
-// Auto-test rapide des seuils de la charte (tableau « Prix de l'édition standard »)
-console.assert(seuil(79.99)[0] === 85 && seuil(89.99)[0] === 90 && seuil(95)[0] === 95 && seuil(100) === null, 'seuils de prix incohérents avec la charte');
+// Auto-test rapide : seuils de la charte 2.0 (« Les niveaux ») et plafond de 100 €
+console.assert(config.seuils_niveaux.join() === '85,90,95' && config.prix_max_etoile_eur === 100, 'seuils incohérents avec la charte 2.0');
 
 const fichiers = readdirSync(join(racine, 'data/jeux')).filter((f) => f.endsWith('.json'));
 const index = [];
@@ -98,7 +95,7 @@ for (const f of fichiers) {
   const pb = verifier(j, f);
   console.log(pb.length ? `⚠️  ${f} (${j.publie ? 'publié' : 'brouillon'})\n   - ${pb.join('\n   - ')}` : `✅ ${f} (${j.publie ? 'publié' : 'brouillon'})`);
   if (j.publie) erreurs += pb.length;
-  index.push({ id: j.id, titre: j.titre, statut: j.statut, etoiles: j.etoiles || 0, publie: !!j.publie });
+  index.push({ id: j.id, titre: j.titre, statut: j.statut, etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie });
   if (j.publie) {
     mkdirSync(join(racine, 'jeux', j.id), { recursive: true });
     writeFileSync(join(racine, 'jeux', j.id, 'index.html'), pagePartage(j));

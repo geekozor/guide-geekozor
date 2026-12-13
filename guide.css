@@ -52,3 +52,9 @@ input[type=search] { width: 100%; padding: 12px 14px; border-radius: 12px; borde
 .charte h2 { margin-top: 2em; }
 .sommaire a { display: block; padding: 3px 0; }
 .sommaire .n3 { padding-left: 16px; font-size: .92rem; }
+/* Étoiles d'or et d'argent : la couleur double le texte « Étoile d'or / d'argent », elle ne le remplace pas */
+.v-etoile.argent { color: #d6dbe3; }
+.type-etoile { display: block; font-size: 1rem; font-weight: 600; letter-spacing: .02em; color: var(--doux); margin-top: 4px; }
+.e-constate { color: var(--rouge); }
+.e-non_constate { color: var(--accent); }
+.e-a_verifier { color: var(--alerte); }
