@@ -1,79 +1,82 @@
-# Le Guide Geekozor — Charte et règles
+# Le Guide Geekozor : les règles
 
-Le Guide Geekozor donne des étoiles aux jeux qui sont à la fois excellents et irréprochables le jour où les joueurs paient pour y jouer. Comme au guide Michelin, l'étoile est rare. Un jeu sans étoile n'est pas forcément un mauvais jeu.
+J'ai créé ce guide pour une raison simple : trop de jeux sont vendus plein pot alors qu'ils sortent cassés, découpés en éditions ou remplis de microtransactions. Alors j'ai fait comme le guide Michelin, mais pour le jeu vidéo. Une étoile, ça veut dire deux choses : le jeu est excellent, et le jour où vous l'avez payé, personne ne vous a pris pour des pigeons.
 
-Le guide n'est pas une certification officielle : c'est une sélection indépendante, fondée sur des règles publiques.
+C'est volontairement exigeant. Peu de jeux auront une étoile, et un jeu sans étoile n'est pas forcément un mauvais jeu. Ce n'est pas non plus une certification officielle : c'est ma sélection, indépendante, avec des règles que tout le monde peut lire ici.
 
-## Les conditions pour une étoile
+## Ce qu'il faut pour décrocher une étoile
 
-Un jeu obtient une étoile s'il est **reconnu excellent** et s'il ne présente **aucun motif éliminatoire** à sa sortie. Une seule condition manquante, et le jeu reste sans étoile.
+Deux conditions, et il faut les deux.
 
-### Reconnu excellent
+### 1. Être reconnu excellent
 
-Au moins **85/100 dans la presse** et **85/100 chez les acheteurs vérifiés**, sur chaque plateforme où le jeu est vendu. Il faut les deux : un jeu adoré par la presse mais rejeté par les acheteurs reste sans étoile, et inversement.
+Au moins 85/100 dans la presse et 85/100 chez les acheteurs vérifiés, sur chaque plateforme où le jeu est vendu. Si la presse adore et que les joueurs détestent, ou l'inverse, pas d'étoile.
 
-### Les 6 motifs éliminatoires
+### 2. N'avoir rien à se reprocher à la sortie
 
-1. **Le jeu sort cassé** : bug bloquant, sauvegardes perdues ou performances qui empêchent de jouer correctement, sur au moins une plateforme.
-2. **Du contenu jouable est réservé à la précommande ou à une édition plus chère** : une mission, une zone, un mode ou une activité. Les bonus purement cosmétiques sont tolérés.
-3. **Pay-to-win ou loot boxes payantes** : rien d'utile à la progression ne doit pouvoir s'acheter, et aucun tirage au sort payant.
-4. **La boîte ne contient pas le jeu** : toute boîte vendue doit contenir le jeu complet sur le disque ou la cartouche, jouable sans téléchargement. Pour les grands éditeurs, une boîte complète est en plus obligatoire dès la sortie.
-5. **Un compte ou une connexion est obligatoire pour jouer en solo ou en local.**
-6. **Un jeu en ligne payant n'a pas de solution pour rester jouable** après la fermeture de ses serveurs officiels.
+Un seul de ces points suffit pour rester sans étoile :
 
-**Aucune étoile n'est possible à partir de 100 €** pour l'édition standard.
+1. Le jeu sort cassé : bug bloquant, sauvegardes perdues, ou performances qui empêchent de jouer correctement, sur au moins une plateforme.
+2. Une partie du jeu est réservée à la précommande ou à une édition plus chère. Je parle de contenu jouable : une mission, une zone, un mode. Une tenue ou un skin, ça passe.
+3. Il y a du pay-to-win ou des loot boxes payantes. Rien d'utile pour progresser ne doit s'acheter.
+4. La boîte ne contient pas le jeu. Si une boîte est vendue, le jeu complet doit être sur le disque ou la cartouche et se lancer sans rien télécharger. Les grands éditeurs doivent en plus sortir une vraie boîte : uniquement en numérique, c'est sans étoile.
+5. Il faut un compte ou une connexion pour jouer seul ou en local.
+6. C'est un jeu en ligne payant, et rien n'est prévu pour qu'il reste jouable le jour où les serveurs fermeront.
 
-Les **grands éditeurs** sont les fabricants de consoles (Sony, Microsoft, Nintendo) et les éditeurs d'une liste fermée, publiée et revue chaque année : EA, Ubisoft, Take-Two, Bandai Namco, Square Enix, Capcom, Sega, Warner Bros. Games. Les autres studios peuvent obtenir une étoile en vendant leur jeu uniquement en numérique.
+Par grands éditeurs, j'entends Sony, Microsoft et Nintendo, plus une liste que je publie et revois chaque année : EA, Ubisoft, Take-Two, Bandai Namco, Square Enix, Capcom, Sega et Warner Bros. Games. Les studios plus modestes peuvent avoir une étoile même sans boîte.
 
-### Signalé sur la fiche, jamais éliminatoire
+### Ce que je signale sans retirer d'étoile
 
-- Les cosmétiques payants à prix clair.
-- Jouer en avance grâce à une précommande ou une édition plus chère.
-- L'absence de version française.
+Les cosmétiques payants à prix clair, le fait de pouvoir jouer quelques jours avant les autres en payant plus, et l'absence de version française. Je l'indique sur la fiche, à vous de voir si ça vous gêne.
 
-## Les niveaux
+## Une, deux ou trois étoiles
 
-| Niveau | Note minimale (presse et acheteurs) |
+| Étoiles | Note minimale (presse et joueurs) |
 | --- | --- |
 | ⭐ | 85 |
 | ⭐⭐ | 90 |
 | ⭐⭐⭐ | 95 |
 
-## Étoiles d'or et étoiles d'argent
+## Or ou argent
 
-- **Étoile d'or** : le jeu remplit toutes les conditions dès sa sortie.
-- **Étoile d'argent** : le jeu était sans étoile à sa sortie, puis a corrigé ses manquements. Elle suit les mêmes niveaux que l'or. **L'argent ne devient jamais de l'or.**
-- **Une correction ne compte que si elle profite aux joueurs qui ont déjà payé** : un correctif gratuit, du contenu rendu accessible à tous, ou un échange gratuit de la boîte. Une nouvelle édition vendue à nouveau, même complète, ne compte pas.
-- L'étoile d'argent est attribuée lors de la publication annuelle du guide, quand la correction est vérifiée, jamais dès le premier correctif.
-- **Une étoile d'or est retirée** si un motif éliminatoire apparaît après la sortie (par exemple du pay-to-win ajouté plus tard). Si l'éditeur corrige ensuite, le jeu peut obtenir une étoile d'argent.
+Une étoile d'or, c'est un jeu nickel dès sa sortie.
 
-## La distinction Bon Plan
+Une étoile d'argent, c'est un jeu qui s'est raté au lancement et qui a ensuite réparé ses erreurs. Ça mérite d'être salué, mais l'argent ne devient jamais de l'or : le premier jour compte.
 
-Elle récompense un jeu étoilé dont l'édition standard coûte **50 € ou moins** à sa sortie, l'équivalent du Bib Gourmand de Michelin. Le guide valorise les prix raisonnables et ne sert jamais d'excuse à un prix élevé.
+La réparation doit profiter à ceux qui ont déjà payé : un patch gratuit, un contenu rendu accessible à tout le monde, un échange gratuit de la boîte. Ressortir le jeu dans une nouvelle édition à racheter, ça ne compte pas.
 
-## Comment le guide vérifie
+J'attribue l'argent seulement lors de la mise à jour annuelle du guide, une fois la correction vérifiée. Pas au premier patch.
 
-- **Presse** : la note Metacritic de chaque plateforme, ou la moyenne OpenCritic si Metacritic n'en affiche pas, avec au moins 10 critiques.
-- **Acheteurs vérifiés** : Steam (pourcentage d'avis positifs, toutes langues confondues), PlayStation Store et Microsoft Store (note sur 5 ramenée sur 100), avec au moins 100 avis par plateforme. Les acheteurs vérifiés protègent du review bombing. Quand la plateforme n'affiche pas de notes d'acheteurs (l'eShop Nintendo, par exemple), la note des joueurs Metacritic est utilisée, avec au moins 500 avis, et la fiche le signale.
-- **Boîtes** : vérifiées avec [DoesItPlay](https://doesitplay.org), qui teste les jeux sur une console jamais connectée à Internet.
-- **Preuves** : chaque constat repose sur une preuve directe (page de vente officielle, test documenté, bug reproduit) ou sur deux sources indépendantes. Chaque preuve est conservée avec sa date.
-- **Le test personnel** est un bonus, jamais une obligation. La fiche précise quand un jeu a été testé personnellement.
+Ça marche aussi dans l'autre sens : si un jeu étoilé en or ajoute plus tard du pay-to-win, il perd son étoile. S'il fait marche arrière, il pourra viser l'argent.
+
+## Le Bon Plan
+
+C'est mon équivalent du Bib Gourmand : un jeu étoilé dont l'édition standard la moins chère, en numérique ou en boîte, coûte 50 € ou moins.
+
+Le prix ne compte pas pour les étoiles. Je l'affiche quand même sur chaque fiche, en numérique et en boîte, pour que vous voyiez l'écart.
+
+## Comment je vérifie
+
+- **La presse** : Metacritic, plateforme par plateforme, ou OpenCritic quand Metacritic n'a pas de note. Il faut au moins 10 critiques.
+- **Les joueurs** : uniquement des acheteurs vérifiés, parce que le review bombing fausse tout. Sur Steam, je prends le pourcentage d'avis positifs, toutes langues confondues. Sur le PlayStation Store et le Microsoft Store, la note sur 5, ramenée sur 100. Il faut au moins 100 avis. L'eShop de Nintendo n'affiche pas de notes : je prends alors la note des joueurs sur Metacritic, avec au moins 500 avis, et je le précise sur la fiche.
+- **Les boîtes** : je m'appuie sur [DoesItPlay](https://doesitplay.org), qui teste les jeux sur une console jamais connectée à Internet.
+- **Les preuves** : chaque reproche repose sur une preuve directe (page de vente officielle, test documenté, bug reproduit) ou sur deux sources indépendantes. Je garde chaque preuve avec sa date.
+- **Mes propres parties** : je n'ai pas le temps de finir tous les jeux, et je ne vais pas prétendre le contraire. Quand j'ai joué à un jeu, la fiche le dit.
 
 ## Le verdict
 
-- **Un seul verdict par jeu**, pour toutes les plateformes et toutes les éditions vendues. Un motif éliminatoire sur une seule version suffit à priver le jeu d'étoile.
-- **Publication environ 30 jours après la sortie.** Tant qu'une vérification indispensable manque, la fiche reste « En attente ».
-- **Trois statuts** : Étoilé, Sans étoile, En attente.
-- **Chaque motif est public**, en une phrase factuelle avec la plateforme ou l'édition concernée. Exemple : « Sans étoile. Motif : la boîte vendue contient un code de téléchargement, pas le jeu. »
-- **L'historique reste visible** : attribution, retrait, correction, avec leurs dates.
+- Un seul verdict par jeu, toutes plateformes et éditions confondues. Un problème sur une seule version suffit à faire tomber l'étoile.
+- Je publie environ un mois après la sortie. S'il me manque une vérification, la fiche reste « En attente ».
+- Chaque raison est écrite noir sur blanc, avec la version concernée. Par exemple : « Sans étoile : la boîte vendue contient un code de téléchargement, pas le jeu. »
+- L'historique reste visible : étoile obtenue, perdue, récupérée, avec les dates.
 
-## Les principes
+## Mes engagements
 
-- **Indépendance totale** : aucun paiement, aucun cadeau, aucune clé gratuite, aucun partenariat avec un studio ou un éditeur.
-- **Pas de contact préalable** : comme les inspecteurs Michelin, le guide ne prévient pas les studios avant de publier.
-- **Des règles identiques pour tous**, du petit jeu indépendant au plus gros jeu de l'année.
-- **Le jugement de Geekozor** tranche les cas que les règles ne prévoient pas. Il est toujours expliqué sur la fiche et ne contredit jamais les règles écrites.
-- **Le guide critique des pratiques, jamais des personnes.**
-- **Les erreurs du guide et les changements de règles sont publiés**, avec leur date. Un verdict déjà publié reste jugé selon les règles en vigueur au moment de l'évaluation.
+- Je n'accepte ni argent, ni cadeau, ni clé gratuite, ni partenariat d'un studio ou d'un éditeur.
+- Je ne préviens pas les studios avant de publier. Michelin ne prévient pas les restaurants non plus.
+- Les règles sont les mêmes pour le petit jeu indé et pour le plus gros jeu de l'année.
+- Quand un cas n'est pas prévu ici, je tranche moi-même et j'explique pourquoi sur la fiche. Mais je ne contredis jamais les règles écrites.
+- Je critique des pratiques, jamais des personnes.
+- Si je me trompe, je corrige publiquement, avec la date. Si je change une règle, je l'annonce. Les verdicts déjà publiés restent jugés avec les règles de l'époque.
 
-*Charte version 2.0 (projet) — décembre 2026. Elle remplace la version 1.1.*
+Version 2.0, décembre 2026.

@@ -12,7 +12,7 @@ Aucun outil à installer à part Node. On ne touche jamais au HTML.
    ```
    node scripts/verifier.mjs
    ```
-   Elle signale les incohérences (étoile avec un motif éliminatoire constaté ou à vérifier, note sous le seuil, prix ≥ 100 €, étoile sans or ni argent, preuve sans date…) et met à jour la liste de l'accueil. **Elle ne change jamais ton verdict.**
+   Elle signale les incohérences (étoile avec un motif éliminatoire constaté ou à vérifier, note sous le seuil, étoile sans or ni argent, preuve sans date…) et met à jour la liste de l'accueil. **Elle ne change jamais ton verdict.**
 4. Regarde la fiche en local : `jeu.html?id=<id>&brouillon` (le `&brouillon` affiche les fiches non publiées).
 5. Pour publier : `"publie": true` + `dates.publication`, relance la vérification, puis envoie sur GitHub.
 
@@ -34,8 +34,8 @@ Une valeur que tu n'as pas : laisse vide ou mets `a_verifier` (la fiche reste «
 
 ## Les autres fichiers à modifier
 
-- `data/config.json` : seuils des niveaux (85/90/95), plafond de 100 €, Bon Plan, minimum d'avis, liste des grands éditeurs, noms des motifs. À revoir à chaque nouvelle charte.
-- `charte.md` et `charte-courte.md` : les chartes, affichées telles quelles. La version est lue dans la dernière ligne (`Charte version …`).
+- `data/config.json` : seuils des niveaux (85/90/95), Bon Plan, minimum d'avis, liste des grands éditeurs, noms des motifs. À revoir à chaque nouvelle charte.
+- `charte.md` et `charte-courte.md` : les chartes, affichées telles quelles. La version est lue dans la dernière ligne (`Version …`).
 - `data/journal.json` : le journal public, par exemple
   `{ "date": "2027-01-10", "type": "fiche", "id": "gta-6", "titre": "Grand Theft Auto VI", "texte": "Correction de la note PS5." }`
   ou `{ "date": "2027-01-01", "type": "charte", "texte": "Version 1.2 : ..." }`

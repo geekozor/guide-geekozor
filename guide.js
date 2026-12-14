@@ -105,7 +105,6 @@ const pages = {
     if (!j.publie && !voirBrouillons) { zone.innerHTML = '<p>Cette fiche n\'est pas encore publiée.</p>'; return; }
     document.title = `${j.titre} : ${j.statut === 'etoile' ? j.etoiles + ' étoile(s)' : config.statuts[j.statut]} | Guide Geekozor`;
     const seuils = config.seuils_niveaux;
-    const tropCher = j.prix_standard_eur >= config.prix_max_etoile_eur;
 
     const crit = Object.entries(config.eliminatoires).map(([cle, nom]) => {
       const c = j.eliminatoires?.[cle] || { statut: 'a_verifier' };
@@ -132,7 +131,7 @@ const pages = {
       ${j.offre_actuelle ? `<section class="carte"><h2>Ce que l'acheteur obtient aujourd'hui</h2><p>${esc(j.offre_actuelle)}</p></section>` : ''}
       <section class="carte"><h2>Reconnu excellent ?</h2>
         <p>Il faut au moins <strong>${seuils[0]}/100 en presse et chez les acheteurs vérifiés</strong>, sur chaque plateforme (⭐⭐ : ${seuils[1]}, ⭐⭐⭐ : ${seuils[2]}).<br>
-        Prix de l'édition standard : <strong>${euros(j.prix_standard_eur)}</strong>${tropCher ? ` : <strong>aucune étoile possible à partir de ${config.prix_max_etoile_eur} €</strong>` : ''}.</p>
+        Prix de l'édition standard : <strong>${euros(j.prix_standard_eur)}</strong>. Le prix ne compte pas pour les étoiles.</p>
         <h3>Presse</h3>${notes(j.notes_presse, true)}
         <h3>Acheteurs vérifiés</h3>${notes(j.notes_joueurs, false)}
       </section>
@@ -150,8 +149,8 @@ const pages = {
     const zone = document.getElementById('charte');
     zone.innerHTML = markdown(texte);
     document.title = (courte ? 'Le guide en une page' : 'La charte complète') + ' | Guide Geekozor';
-    const version = texte.match(/Charte version (.+?—\s*[^.*\n]+)/);
-    if (version) document.getElementById('version').textContent = 'Charte version ' + version[1].trim();
+    const version = texte.match(/^Version (.+?)\.?\s*$/m);
+    if (version) document.getElementById('version').textContent = 'Version ' + version[1];
     if (!courte) {
       const titres = [...zone.querySelectorAll('h2, h3')];
       document.getElementById('sommaire').innerHTML = '<h2>Sommaire</h2>' + titres.map((h) => `<a class="n${h.tagName[1]}" href="#${h.id}">${h.textContent}</a>`).join('');

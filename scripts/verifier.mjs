@@ -29,7 +29,6 @@ export function verifier(j, fichier) {
   for (const d of j.distinctions || []) if (!(d in config.distinctions)) pb.push(`distinction inconnue : ${d}`);
   if (j.distinctions?.includes('bon_plan') && !etoile) pb.push('Bon Plan réservé aux jeux étoilés');
   if (j.distinctions?.includes('bon_plan') && j.prix_standard_eur > config.bon_plan_max_eur) pb.push(`Bon Plan mais prix > ${config.bon_plan_max_eur} €`);
-  if (etoile && j.prix_standard_eur >= config.prix_max_etoile_eur) pb.push(`étoilé alors que le prix (${j.prix_standard_eur} €) interdit toute étoile`);
 
   for (const cle of Object.keys(config.eliminatoires)) {
     const c = j.eliminatoires?.[cle];
@@ -82,8 +81,8 @@ function pagePartage(j) {
 `;
 }
 
-// Auto-test rapide : seuils de la charte 2.0 (« Les niveaux ») et plafond de 100 €
-console.assert(config.seuils_niveaux.join() === '85,90,95' && config.prix_max_etoile_eur === 100, 'seuils incohérents avec la charte 2.0');
+// Auto-test rapide : seuils de la charte 2.0 (« Une, deux ou trois étoiles »)
+console.assert(config.seuils_niveaux.join() === '85,90,95', 'seuils incohérents avec la charte 2.0');
 
 const fichiers = readdirSync(join(racine, 'data/jeux')).filter((f) => f.endsWith('.json'));
 const index = [];

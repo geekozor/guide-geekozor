@@ -1,42 +1,32 @@
-# Le Guide Geekozor en une page
+# Le Guide Geekozor en bref
 
-Le Guide Geekozor donne des étoiles aux jeux qui sont à la fois excellents et irréprochables le jour où les joueurs paient pour y jouer. Comme au guide Michelin, l'étoile est rare.
+Comme le guide Michelin, mais pour le jeu vidéo. Une étoile veut dire deux choses : le jeu est excellent, et le jour où vous l'avez payé, personne ne vous a pris pour des pigeons.
 
-## Pour obtenir une étoile
+## Pour décrocher une étoile
 
-**Être reconnu excellent** : au moins 85/100 dans la presse et 85/100 chez les acheteurs vérifiés, sur chaque plateforme.
+Il faut au moins 85/100 dans la presse et 85/100 chez les acheteurs vérifiés. Et ne rien avoir à se reprocher à la sortie :
 
-**Et n'avoir aucun motif éliminatoire à la sortie :**
+1. Pas de jeu cassé.
+2. Pas de contenu jouable réservé à la précommande ou à une édition plus chère.
+3. Pas de pay-to-win ni de loot boxes payantes.
+4. Une boîte qui contient vraiment le jeu. Et pour les grands éditeurs, une boîte obligatoire.
+5. Pas de compte obligatoire pour jouer seul.
+6. Pour un jeu en ligne payant, une solution pour qu'il reste jouable après la fermeture des serveurs.
 
-1. Le jeu sort cassé.
-2. Du contenu jouable est réservé à la précommande ou à une édition plus chère.
-3. Il y a du pay-to-win ou des loot boxes payantes.
-4. La boîte vendue ne contient pas le jeu complet. Pour les grands éditeurs, une boîte complète est obligatoire.
-5. Un compte est obligatoire pour jouer en solo.
-6. Un jeu en ligne payant n'a pas de solution pour rester jouable après la fermeture des serveurs.
+Un seul point raté, et c'est sans étoile.
 
-Aucune étoile à partir de 100 €.
+## Une, deux ou trois étoiles
 
-## Les niveaux
-
-- ⭐ : 85 et plus
-- ⭐⭐ : 90 et plus
-- ⭐⭐⭐ : 95 et plus
+⭐ à partir de 85, ⭐⭐ à partir de 90, ⭐⭐⭐ à partir de 95.
 
 ## Or ou argent
 
-- **Or** : irréprochable dès la sortie.
-- **Argent** : corrigé après la sortie, à condition que la correction profite aux joueurs qui avaient déjà payé. L'argent ne devient jamais de l'or.
+L'or, c'est un jeu nickel dès sa sortie. L'argent, c'est un jeu qui a réparé ses erreurs, à condition que ça profite à ceux qui avaient déjà payé. L'argent ne devient jamais de l'or.
 
-## Bon Plan
+## Le Bon Plan
 
-Un jeu étoilé vendu 50 € ou moins.
+Un jeu étoilé à 50 € ou moins. Le prix ne compte pas pour les étoiles, mais je l'affiche toujours.
 
-## Comment le guide juge
+## Mes engagements
 
-- **Indépendance totale** : aucun paiement, aucun cadeau, aucune clé gratuite.
-- **Des faits sourcés et datés.**
-- **Un seul verdict par jeu**, pour toutes les plateformes et éditions.
-- **Chaque motif est public.**
-- **Le jugement de Geekozor** tranche les cas non prévus, toujours expliqué.
-- **Les erreurs sont corrigées publiquement.**
+Je n'accepte ni argent, ni cadeau, ni clé gratuite des studios. Chaque verdict est sourcé, chaque raison est publique, et si je me trompe, je corrige. Toutes les règles sont dans la charte complète.

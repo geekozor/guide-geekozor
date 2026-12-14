@@ -1,7 +1,6 @@
 {
   "charte": "2.0",
   "seuils_niveaux": [85, 90, 95],
-  "prix_max_etoile_eur": 100,
   "bon_plan_max_eur": 50,
   "min_critiques_presse": 10,
   "min_avis_joueurs": 100,
