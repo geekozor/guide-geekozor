@@ -174,12 +174,7 @@
       "date": "2026-12-15"
     }
   ],
-  "historique": [
-    {
-      "date": "2026-12-15",
-      "texte": "Correction : le critère « jeu cassé » n’est plus coché comme constaté, la fréquence des bugs corrigés n’étant pas connue. Verdict inchangé."
-    }
-  ],
+  "historique": [],
   "offre_actuelle": "Une licence à télécharger pour la campagne solo de Jason et Lucia. Acheter la boîte ne donne pas une version jouable depuis un disque.",
   "jugement_geekozor": "",
   "teste_personnellement": false
