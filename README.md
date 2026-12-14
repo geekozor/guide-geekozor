@@ -1,0 +1,45 @@
+# Guide Geekozor
+
+En ligne sur https://geekozor.github.io/guide-geekozor/ (dépôt GitHub `guide-geekozor`).
+Aucun outil à installer à part Node. On ne touche jamais au HTML.
+
+## Ajouter un jeu en 5 minutes
+
+1. Copie `data/jeux/gta-6.json` et renomme la copie `data/jeux/<id>.json`.
+   L'id ne contient que des minuscules, des chiffres et des tirets (`elden-ring-2`), et il ne change plus jamais : c'est l'adresse de la fiche.
+2. Remplis la fiche. Laisse `"publie": false` tant qu'elle n'est pas prête.
+3. Lance la vérification :
+   ```
+   node scripts/verifier.mjs
+   ```
+   Elle signale les incohérences (étoile avec un motif éliminatoire constaté ou à vérifier, note sous le seuil, étoile sans or ni argent, preuve sans date…) et met à jour la liste de l'accueil. **Elle ne change jamais ton verdict.**
+4. Regarde la fiche en local : `jeu.html?id=<id>&brouillon` (le `&brouillon` affiche les fiches non publiées).
+5. Pour publier : `"publie": true` + `dates.publication`, relance la vérification, puis envoie sur GitHub.
+
+**Lien à mettre sous la vidéo :** `https://geekozor.github.io/guide-geekozor/jeux/<id>/`
+(cette page est créée par la vérification, avec le titre et le verdict pour l'aperçu sur les réseaux).
+
+## Les valeurs possibles (charte 2.0)
+
+- `statut` : `etoile`, `sans_etoile`, `en_attente`
+- `etoiles` : 1 à 3 si étoilé, sinon 0
+- `type_etoile` : `or` (irréprochable dès la sortie) ou `argent` (corrigé après), seulement si étoilé, sinon `null`
+- `distinctions` : `bon_plan` (étoilé et 50 € ou moins)
+- `eliminatoires` : les 6 motifs (`1_casse`, `2_contenu_reserve`, `3_pay_to_win`, `4_boite`, `5_compte`, `6_serveurs`), chacun `non_constate`, `constate` ou `a_verifier`
+- `signalements` : ce qui est signalé sans être éliminatoire (cosmétiques payants, jeu en avance, pas de version française), une phrase par élément
+- une preuve : `{ "url": "...", "date": "AAAA-MM-JJ", "note": "ce qu'elle montre" }`
+- `historique` : `[{ "date": "AAAA-MM-JJ", "texte": "Étoile d'or retirée : ..." }]`
+
+Une valeur que tu n'as pas : laisse vide ou mets `a_verifier` (la fiche reste « En attente »). N'invente rien.
+
+## Les autres fichiers à modifier
+
+- `data/config.json` : seuils des niveaux (85/90/95), Bon Plan, minimum d'avis, liste des grands éditeurs, noms des motifs. À revoir à chaque nouvelle charte.
+- `charte.md` et `charte-courte.md` : les chartes, affichées telles quelles. La version est lue dans la dernière ligne (`Version …`).
+- `data/journal.json` : le journal public, par exemple
+  `{ "date": "2027-01-10", "type": "fiche", "id": "gta-6", "titre": "Grand Theft Auto VI", "texte": "Correction de la note PS5." }`
+  ou `{ "date": "2027-01-01", "type": "charte", "texte": "Version 1.2 : ..." }`
+
+## Attention
+
+Le dépôt est public : une fiche en brouillon n'apparaît pas sur le site, mais son fichier reste lisible par quelqu'un qui le cherche sur GitHub. Garde hors du dépôt ce qui doit rester secret.

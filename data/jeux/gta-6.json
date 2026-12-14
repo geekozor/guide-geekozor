@@ -1,0 +1,38 @@
+{
+  "id": "gta-6",
+  "titre": "Grand Theft Auto VI",
+  "publie": false,
+  "editeur": "Rockstar Games / Take-Two",
+  "grand_editeur": true,
+  "plateformes": ["PS5", "Xbox Series X|S"],
+  "dates": { "sortie": "2026-11-19", "etat_evalue": "Version de lancement", "publication": null },
+  "prix_standard_eur": 79.99,
+  "statut": "sans_etoile",
+  "etoiles": 0,
+  "type_etoile": null,
+  "distinctions": [],
+  "motifs": [
+    "La boîte vendue contient un code de téléchargement, pas le jeu (toutes éditions physiques)."
+  ],
+  "eliminatoires": {
+    "1_casse":           { "statut": "a_verifier", "texte": "Plantages signalés au lancement : fréquence à documenter.", "preuves": [] },
+    "2_contenu_reserve": { "statut": "a_verifier", "texte": "Contenu de l'édition Ultimate (99,99 €) à vérifier.", "preuves": [] },
+    "3_pay_to_win":      { "statut": "a_verifier", "texte": "", "preuves": [] },
+    "4_boite":           { "statut": "constate", "texte": "Boîte avec code de téléchargement, sans disque. Grand éditeur : une boîte complète est obligatoire dès la sortie.", "preuves": [
+      { "url": "https://global.techradar.com/fr-fr/gaming/les-editions-de-gta-6-prennent-tout-le-monde-a-contre-pied-voici-ce-que-contiennent-les-versions-standard-et-ultimate", "date": "2026-06-25", "note": "Éditions physiques sans disque" }
+    ] },
+    "5_compte":          { "statut": "a_verifier", "texte": "", "preuves": [] },
+    "6_serveurs":        { "statut": "a_verifier", "texte": "", "preuves": [] }
+  },
+  "signalements": [],
+  "notes_presse": [
+    { "plateforme": "PS5", "source": "Metacritic", "note": 99, "nb_critiques": 150, "date": "2026-11-19" }
+  ],
+  "notes_joueurs": [
+    { "plateforme": "PS5", "source": "PlayStation Store", "mesure": "4,84/5", "sur_100": 97, "nb_avis": null, "date": "2026-11-22" }
+  ],
+  "historique": [],
+  "offre_actuelle": "",
+  "jugement_geekozor": "",
+  "teste_personnellement": false
+}
