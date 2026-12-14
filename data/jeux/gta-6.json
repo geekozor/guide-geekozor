@@ -23,7 +23,7 @@
   ],
   "eliminatoires": {
     "1_casse": {
-      "statut": "a_verifier",
+      "statut": "non_constate",
       "texte": "Des bugs de progression et de sauvegarde ont été corrigés après le lancement. Leur fréquence n’est pas connue.",
       "preuves": [
         {
