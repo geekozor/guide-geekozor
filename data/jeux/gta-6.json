@@ -1,38 +1,64 @@
 {
   "id": "gta-6",
   "titre": "Grand Theft Auto VI",
-  "publie": false,
-  "editeur": "Rockstar Games / Take-Two",
+  "publie": true,
+  "editeur": "Rockstar Games (Take-Two Interactive)",
   "grand_editeur": true,
   "plateformes": ["PS5", "Xbox Series X|S"],
-  "dates": { "sortie": "2026-11-19", "etat_evalue": "Version de lancement", "publication": null },
+  "dates": { "sortie": "2026-11-19", "etat_evalue": "Campagne solo commercialisée au lancement en France, éditions Standard et Ultime (numéro de build exact à vérifier). Correctifs postérieurs indiqués séparément.", "publication": "2026-12-15" },
   "prix_standard_eur": 79.99,
   "statut": "sans_etoile",
   "etoiles": 0,
   "type_etoile": null,
   "distinctions": [],
   "motifs": [
-    "La boîte vendue contient un code de téléchargement, pas le jeu (toutes éditions physiques)."
+    "Sur PS5 comme sur Xbox Series, la boîte Standard contient un code de téléchargement, mais aucun disque jouable."
   ],
   "eliminatoires": {
-    "1_casse":           { "statut": "a_verifier", "texte": "Plantages signalés au lancement : fréquence à documenter.", "preuves": [] },
-    "2_contenu_reserve": { "statut": "a_verifier", "texte": "Contenu de l'édition Ultimate (99,99 €) à vérifier.", "preuves": [] },
-    "3_pay_to_win":      { "statut": "a_verifier", "texte": "", "preuves": [] },
-    "4_boite":           { "statut": "constate", "texte": "Boîte avec code de téléchargement, sans disque. Grand éditeur : une boîte complète est obligatoire dès la sortie.", "preuves": [
-      { "url": "https://global.techradar.com/fr-fr/gaming/les-editions-de-gta-6-prennent-tout-le-monde-a-contre-pied-voici-ce-que-contiennent-les-versions-standard-et-ultimate", "date": "2026-06-25", "note": "Éditions physiques sans disque" }
+    "1_casse": { "statut": "constate", "texte": "Bugs de progression et de sauvegarde au lancement : le premier correctif corrige des appels qui pouvaient ne pas se déclencher alors qu'ils faisaient avancer l'histoire ou débloquaient du contenu de mission, ainsi qu'un problème de sauvegarde automatique et des plantages. Fréquence non publiée. Ce constat ne repose pas sur le plafond à 30 images/seconde, et ne porte pas sur l'état de toutes les parties aujourd'hui.", "preuves": [
+      { "url": "https://support.rockstargames.com/articles/sN5pEdFYZdlvijKXd6xpJ/grand-theft-auto-vi-launch-updates-ps5-xbox-series-x-or-s", "date": "2026-12-15", "note": "Notes de lancement Rockstar du 23 novembre, PS5 et Xbox Series" },
+      { "url": "https://support.rockstargames.com/articles/2Xfk96a8GyQSMKFrogTzNL/gtavi-title-update-930-087-001-notes-ps5-xbox-series-x-or-s", "date": "2026-12-15", "note": "Notes mises à jour le 8 décembre : autres corrections après la sortie" }
     ] },
-    "5_compte":          { "statut": "a_verifier", "texte": "", "preuves": [] },
-    "6_serveurs":        { "statut": "a_verifier", "texte": "", "preuves": [] }
+    "2_contenu_reserve": { "statut": "constate", "texte": "L'édition Ultime donne accès dans le solo à des véhicules utilisables, notamment le kayak Crest dès le chapitre 1, et à des commerces réservés : pas uniquement des skins. Un acheteur de l'édition Standard peut l'obtenir via la mise à niveau payante à 20 €. Le pack Vintage Vice City offert au lancement comprenait aussi une voiture et un garage ; il est désormais vendu séparément à 4,99 €. Le mois de GTA+ offert en numérique n'est pas retenu comme contenu exclusif du solo.", "preuves": [
+      { "url": "https://www.rockstargames.com/VI/editions", "date": "2026-12-15", "note": "Comparatif officiel des éditions, Rockstar" },
+      { "url": "https://www.gamesradar.com/games/grand-theft-auto/gta-6-ultimate-edition-pre-order-bonuses/", "date": "2026-12-15", "note": "Guide de déblocage en jeu, GamesRadar+" },
+      { "url": "https://www.xbox.com/fr-FR/games/store/grand-theft-auto-vi/9NL3WWNZLZZN", "date": "2026-12-15", "note": "Prix des deux extensions sur le Xbox Store" }
+    ] },
+    "3_pay_to_win": { "statut": "non_constate", "texte": "Des bonus solo et des achats sont proposés ; le contenu jouable sous supplément est traité au point 2. Aucune loot box payante ni avantage compétitif acheté relevé sur la version évaluée.", "preuves": [
+      { "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions", "date": "2026-12-15", "note": "Éditions et contenu des bonus, Rockstar" },
+      { "url": "https://www.xbox.com/fr-FR/games/store/grand-theft-auto-vi/9NL3WWNZLZZN", "date": "2026-12-15", "note": "Fiche Xbox du jeu solo" }
+    ] },
+    "4_boite": { "statut": "constate", "texte": "PS5 et Xbox Series X|S : la boîte Standard contient un code pour télécharger le jeu et aucun disque. Le poster de l'édition en boîte n'y change rien. Rockstar ne propose pas de boîte complète au lancement. Grand éditeur : une vraie boîte est obligatoire. Ce point suffit à exclure l'étoile.", "preuves": [
+      { "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions", "date": "2026-12-15", "note": "Assistance Rockstar, section sur la boîte" },
+      { "url": "https://www.playstation.com/fr-fr/support/games/gta-vi-support/", "date": "2026-12-15", "note": "Assistance PlayStation" },
+      { "url": "https://www.numerama.com/pop-culture/2372529-gta-6-que-contient-vraiment-la-version-physique.html", "date": "2026-12-15", "note": "Déballage rapporté par Numerama" }
+    ] },
+    "5_compte": { "statut": "non_constate", "texte": "Une connexion et un compte de plateforme sont nécessaires pour récupérer et télécharger la licence, y compris avec le code en boîte. Après installation et configuration du partage hors ligne sur PS5 ou de la Xbox principale, le solo est jouable hors ligne. Pas d'obligation de compte Rockstar constatée pour lancer le solo dans ces conditions.", "preuves": [
+      { "url": "https://store.playstation.com/fr-fr/product/EP1004-PPSA01547_00-GTAVISTANDARD001", "date": "2026-12-15", "note": "PlayStation Store France : jeu hors ligne activé" },
+      { "url": "https://www.shacknews.com/article/151439/how-to-play-gta6-offline", "date": "2026-12-15", "note": "Procédure PS5 et Xbox documentée par Shacknews" },
+      { "url": "https://support.rockstargames.com/articles/4QfG4FmZCf5W1gS8jy4UVT/grand-theft-auto-vi-platform-editions-and-versions", "date": "2026-12-15", "note": "Conditions d'activation, Rockstar" }
+    ] },
+    "6_serveurs": { "statut": "non_constate", "texte": "Hors périmètre au lancement : GTA VI est commercialisé comme un jeu solo. Le GTA Online lié à GTA V, mentionné dans les avantages GTA+, n'est pas un mode inclus dans cette version. À réévaluer si un mode distinct sort.", "preuves": [
+      { "url": "https://www.xbox.com/fr-FR/games/store/grand-theft-auto-vi/9NL3WWNZLZZN", "date": "2026-12-15", "note": "Fiche officielle Xbox" },
+      { "url": "https://www.take2games.com/ir/news/rockstar-games-announces-pre-orders-grand-theft-auto-vi", "date": "2026-12-15", "note": "Annonce des éditions par Take-Two" }
+    ] }
   },
-  "signalements": [],
+  "signalements": [
+    "Cosmétiques payants : oui, par exemple tenues, coiffures et motif d'arme dans le pack Vintage Vice City (la voiture et le garage ne sont pas comptés comme de simples cosmétiques).",
+    "Jouer en avance en payant plus : non constaté. Le préchargement ne permet pas de jouer avant l'heure de déblocage.",
+    "Version française : textes en français, voix anglaises, sans doublage français sur PS5. Sur Xbox, le détail textes/voix reste à confirmer.",
+    "Prix de l'édition standard : 79,99 € en numérique (PlayStation Store et Xbox Store France) et 79,99 € en boîte (PS5 à la Fnac ; Xbox Series chez Micromania selon un relevé tiers du 14 décembre, non vérifié chez le revendeur). Dans les deux cas, c'est un code en boîte."
+  ],
   "notes_presse": [
-    { "plateforme": "PS5", "source": "Metacritic", "note": 99, "nb_critiques": 150, "date": "2026-11-19" }
+    { "plateforme": "PS5", "source": "Metacritic (relevé indirect GTA 6 DB et GTA Map)", "note": 98, "nb_critiques": 160, "date": "2026-12-14" },
+    { "plateforme": "Xbox Series X|S", "source": "Metacritic, Xbox Series X (relevé indirect GTA Map, recoupé HUDwire)", "note": 99, "nb_critiques": 14, "date": "2026-12-14" }
   ],
   "notes_joueurs": [
-    { "plateforme": "PS5", "source": "PlayStation Store", "mesure": "4,84/5", "sur_100": 97, "nb_avis": null, "date": "2026-11-22" }
+    { "plateforme": "PS5", "source": "PlayStation Store France", "mesure": "4,75/5", "sur_100": 95, "nb_avis": 591000, "date": "2026-12-15" },
+    { "plateforme": "Xbox Series X|S", "source": "Microsoft Store France", "mesure": "4,6/5", "sur_100": 92, "nb_avis": 2400, "date": "2026-12-15" }
   ],
   "historique": [],
-  "offre_actuelle": "",
+  "offre_actuelle": "Une licence à télécharger pour la campagne solo de Jason et Lucia. Acheter la boîte ne donne pas une version jouable depuis un disque.",
   "jugement_geekozor": "",
   "teste_personnellement": false
 }
