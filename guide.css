@@ -74,3 +74,12 @@ input[type=search] { width: 100%; padding: 12px 14px; border-radius: 12px; borde
 .e-constate { color: var(--rouge); }
 .e-non_constate { color: var(--accent); }
 .e-a_verifier { color: var(--alerte); }
+
+/* Réseaux de Geekozor, comme sur les jeux gratuits : pastilles aux couleurs de chaque réseau */
+.reseaux { display: inline-flex; gap: 8px; margin-left: auto; }
+.reseaux a { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; }
+.reseaux a::after { content: ""; position: absolute; inset: -6px -3px; }
+.reseaux svg { width: 15px; height: 15px; fill: currentColor; }
+.reseaux .tiktok { background: #000; box-shadow: inset 0 0 0 1px #333; }
+.reseaux .instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.reseaux .youtube { background: #f00; }
