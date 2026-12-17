@@ -43,3 +43,20 @@ Une valeur que tu n'as pas : laisse vide ou mets `a_verifier` (la fiche reste «
 ## Attention
 
 Le dépôt est public : une fiche en brouillon n'apparaît pas sur le site, mais son fichier reste lisible par quelqu'un qui le cherche sur GitHub. Garde hors du dépôt ce qui doit rester secret.
+
+## Visuels des verdicts (dossier `badges/`)
+
+Fichiers originaux du kit validé par Aurélien (décembre 2026), à réutiliser tels quels pour toutes les fiches. La correspondance est dans `data/config.json` → `visuels`, et `guide.js` (fonction `verdict`) l'applique toute seule sur la carte de l'accueil et en haut de la fiche :
+
+| Statut dans la fiche | Étoiles | Métal (`type_etoile`) | Visuel affiché |
+|---|---|---|---|
+| `etoile` | 1 / 2 / 3 | `or` | `badges/or-1.svg` / `or-2.svg` / `or-3.svg` |
+| `etoile` | 1 / 2 / 3 | `argent` | `badges/argent-1.svg` / `argent-2.svg` / `argent-3.svg` |
+| `sans_etoile` | 0 | — | `badges/recale.svg` (tampon « Recalé par le Guide ») |
+| `en_attente` | 0 | — | aucun visuel : texte « En attente ». Le tampon ne sert **jamais** pour « En attente ». |
+
+Distinctions : le visuel s'affiche seulement si la distinction est écrite dans le champ `distinctions` de la fiche (rien d'autre à faire) :
+- `"distinctions": ["bon_plan"]` → `badges/bon-plan.svg` (jeu étoilé à 50 € ou moins, contrôlé par `scripts/verifier.mjs`) ;
+- `"distinctions": ["redemption"]` → `badges/redemption.svg` (attribué par Geekozor) ; le jeu apparaît aussi dans le filtre « Rédemption ».
+
+Dans les chartes (`charte.md`, `charte-courte.md`), une ligne `![légende](badges/fichier.svg)` affiche un visuel ; plusieurs lignes à la suite forment une galerie.

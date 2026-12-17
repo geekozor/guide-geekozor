@@ -39,6 +39,13 @@ Les cosmétiques payants à prix clair, le fait de pouvoir jouer quelques jours 
 
 ## Or ou argent
 
+![1 étoile d’or](badges/or-1.svg)
+![2 étoiles d’or](badges/or-2.svg)
+![3 étoiles d’or](badges/or-3.svg)
+![1 étoile d’argent](badges/argent-1.svg)
+![2 étoiles d’argent](badges/argent-2.svg)
+![3 étoiles d’argent](badges/argent-3.svg)
+
 Une étoile d'or, c'est un jeu nickel dès sa sortie.
 
 Une étoile d'argent, c'est un jeu qui s'est raté au lancement et qui a ensuite réparé ses erreurs. Ça mérite d'être salué, mais l'argent ne devient jamais de l'or : le premier jour compte.
@@ -51,13 +58,15 @@ J'attribue l'argent seulement lors de la mise à jour annuelle du guide, une foi
 
 ## Le Bon Plan
 
+![Bon Plan](badges/bon-plan.svg)
+
 C'est mon équivalent du Bib Gourmand : un jeu étoilé dont l'édition standard la moins chère, en numérique ou en boîte, coûte 50 € ou moins.
 
 Le prix ne compte pas pour les étoiles. Je l'affiche quand même sur chaque fiche, en numérique et en boîte, pour que vous voyiez l'écart.
 
 ## Badge Rédemption
 
-![Badge Rédemption du Guide Geekozor](icons/badge-redemption.svg)
+![Rédemption](badges/redemption.svg)
 
 Le badge Rédemption peut être attribué par Geekozor à un jeu dont le studio a corrigé des problèmes importants et beaucoup fait pour la communauté des joueurs dans la durée. Ce badge est distinct des étoiles : il reconnaît le chemin parcouru sans changer la note du jeu.
 
@@ -70,6 +79,8 @@ Le badge Rédemption peut être attribué par Geekozor à un jeu dont le studio 
 - **Mes propres parties** : je n'ai pas le temps de finir tous les jeux, et je ne vais pas prétendre le contraire. Quand j'ai joué à un jeu, la fiche le dit.
 
 ## Le verdict
+
+![Recalé par le Guide : verdict sans étoile](badges/recale.svg)
 
 - Un seul verdict par jeu, toutes plateformes et éditions confondues. Un problème sur une seule version suffit à faire tomber l'étoile.
 - Je publie environ un mois après la sortie. S'il me manque une vérification, la fiche reste « En attente ».

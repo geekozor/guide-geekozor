@@ -13,10 +13,14 @@ const voirBrouillons = params.has('brouillon');
 function verdict(jeu, config) {
   if (jeu.statut === 'etoile') {
     const n = jeu.etoiles || 1, type = config.types_etoile[jeu.type_etoile] || 'Étoile';
+    const sceau = config.visuels.etoiles[jeu.type_etoile]?.[n - 1];
+    if (sceau) return `<img class="sceau" src="${sceau}" alt="${n} ${esc(type.toLowerCase())}" width="96" height="96">`;
     // Or ou argent : dit en toutes lettres, jamais seulement par la couleur
     return `<span class="v-etoile ${esc(jeu.type_etoile || '')}" role="img" aria-label="${n} ${esc(type.toLowerCase())}${n > 1 ? ' (' + n + ' étoiles)' : ''}">${'★'.repeat(n)}</span>`
       + (jeu.type_etoile ? `<span class="type-etoile">${esc(type)}</span>` : '');
   }
+  // Recalé = tampon (jamais pour « En attente ») ; libellé gardé en texte alternatif
+  if (jeu.statut === 'sans_etoile') return `<img class="tampon" src="${config.visuels.sans_etoile}" alt="${esc(config.statuts.sans_etoile)} : recalé par le Guide" width="200" height="100">`;
   return `<span class="v-${esc(jeu.statut)}">${esc(config.statuts[jeu.statut] || jeu.statut)}</span>`;
 }
 
@@ -43,8 +47,11 @@ function markdown(src) {
     if ((m = l.match(/^(#{1,6})\s+(.*)/))) {
       finPara(); finListes();
       out.push(`<h${m[1].length} id="${slug(m[2])}">${enLigne(m[2])}</h${m[1].length}>`);
-    } else if ((m = l.match(/^!\[(.*)\]\((.*)\)$/))) {
-      finPara(); finListes(); out.push(`<p><img class="badge-charte" src="${m[2]}" alt="${m[1]}" width="180" height="180"></p>`);
+    } else if (/^!\[.*\]\(.*\)$/.test(l)) {
+      finPara(); finListes();
+      const figs = [];
+      for (; i < lignes.length && (m = lignes[i].match(/^!\[(.*)\]\((.*)\)$/)); i++) figs.push(`<figure><img src="${esc(m[2])}" alt="" loading="lazy"><figcaption>${enLigne(m[1])}</figcaption></figure>`);
+      i--; out.push(`<div class="galerie">${figs.join('')}</div>`);
     } else if (/^\s*---+\s*$/.test(l)) {
       finPara(); finListes(); out.push('<hr>');
     } else if (l.trim().startsWith('|')) {
@@ -124,7 +131,7 @@ const pages = {
       <p class="doux">${esc(j.editeur)} · ${(j.plateformes || []).map(esc).join(', ')}</p>
       <section class="carte" aria-label="Verdict">
         <div class="verdict">${verdict(j, config)}</div>
-        ${(j.distinctions || []).map((d) => `<span class="pastille">${esc(config.distinctions[d] || d)}</span>`).join('')}
+        ${(j.distinctions || []).map((d) => config.visuels.distinctions[d] ? `<img class="sceau" src="${config.visuels.distinctions[d]}" alt="${esc(config.distinctions[d] || d)}" width="96" height="96">` : `<span class="pastille">${esc(config.distinctions[d] || d)}</span>`).join('')}
         ${j.motifs?.length ? `<ul>${j.motifs.map((m) => `<li><strong>Motif :</strong> ${esc(m)}</li>`).join('')}</ul>` : ''}
         ${j.historique?.length ? `<p class="doux">${j.historique.map((h) => `${date(h.date)} : ${esc(h.texte)}`).join(' · ')}</p>` : ''}
         ${j.teste_personnellement ? '<p>🎮 <strong>Testé personnellement</strong></p>' : ''}

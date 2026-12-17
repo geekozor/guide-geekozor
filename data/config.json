@@ -31,5 +31,16 @@
   "distinctions": {
     "bon_plan": "Bon Plan",
     "redemption": "Rédemption"
+  },
+  "visuels": {
+    "etoiles": {
+      "or": ["badges/or-1.svg", "badges/or-2.svg", "badges/or-3.svg"],
+      "argent": ["badges/argent-1.svg", "badges/argent-2.svg", "badges/argent-3.svg"]
+    },
+    "sans_etoile": "badges/recale.svg",
+    "distinctions": {
+      "bon_plan": "badges/bon-plan.svg",
+      "redemption": "badges/redemption.svg"
+    }
   }
 }
