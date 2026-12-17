@@ -55,6 +55,12 @@ C'est mon équivalent du Bib Gourmand : un jeu étoilé dont l'édition standard
 
 Le prix ne compte pas pour les étoiles. Je l'affiche quand même sur chaque fiche, en numérique et en boîte, pour que vous voyiez l'écart.
 
+## Badge Rédemption
+
+![Badge Rédemption du Guide Geekozor](icons/badge-redemption.svg)
+
+Le badge Rédemption peut être attribué par Geekozor à un jeu dont le studio a corrigé des problèmes importants et beaucoup fait pour la communauté des joueurs dans la durée. Ce badge est distinct des étoiles : il reconnaît le chemin parcouru sans changer la note du jeu.
+
 ## Comment je vérifie
 
 - **La presse** : Metacritic, plateforme par plateforme, ou OpenCritic quand Metacritic n'a pas de note. Il faut au moins 10 critiques.
