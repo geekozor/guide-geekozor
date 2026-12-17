@@ -83,7 +83,7 @@ const pages = {
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     const dessine = () => {
       const q = norm(recherche.value);
-      const vus = jeux.filter((j) => (filtre === 'tous' || j.statut === filtre) && norm(j.titre).includes(q));
+      const vus = jeux.filter((j) => (filtre === 'tous' || j.statut === filtre || j.distinctions?.includes(filtre)) && norm(j.titre).includes(q));
       liste.innerHTML = vus.length ? vus.map((j) => `<a class="carte jeu" href="jeu.html?id=${encodeURIComponent(j.id)}${voirBrouillons ? '&brouillon' : ''}">
           <strong>${esc(j.titre)}${j.publie ? '' : ' <span class="doux">(brouillon)</span>'}</strong><span class="verdict" style="font-size:1.1rem">${verdict(j, config)}</span></a>`).join('')
         : `<p class="doux">${jeux.length ? 'Aucun jeu ne correspond.' : 'Aucun jeu évalué pour le moment.'}</p>`;
