@@ -94,7 +94,7 @@ for (const f of fichiers) {
   const pb = verifier(j, f);
   console.log(pb.length ? `⚠️  ${f} (${j.publie ? 'publié' : 'brouillon'})\n   - ${pb.join('\n   - ')}` : `✅ ${f} (${j.publie ? 'publié' : 'brouillon'})`);
   if (j.publie) erreurs += pb.length;
-  index.push({ id: j.id, titre: j.titre, statut: j.statut, etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie });
+  index.push({ id: j.id, titre: j.titre, statut: j.statut, distinctions: j.distinctions || [], etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie });
   if (j.publie) {
     mkdirSync(join(racine, 'jeux', j.id), { recursive: true });
     writeFileSync(join(racine, 'jeux', j.id, 'index.html'), pagePartage(j));
