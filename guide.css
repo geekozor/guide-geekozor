@@ -86,3 +86,14 @@ input[type=search] { width: 100%; padding: 12px 14px; border-radius: 12px; borde
 /* Retour à l'accueil du site (jeux gratuits + guide) */
 header.haut a.vers-accueil { font-family: system-ui, sans-serif; font-weight: 500; font-size: .85rem; color: var(--doux); padding-right: 12px; margin-right: 2px; border-right: 1px solid var(--bord); }
 header.haut a.vers-accueil:hover, header.haut a.vers-accueil:focus-visible { color: var(--or-clair); }
+
+/* Visuels du kit (dossier badges/) : galeries des chartes, tampon « Recalé », sceaux */
+.galerie { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+.galerie figure { margin: 0; flex: 0 1 calc((100% - 24px) / 3); max-width: 120px; text-align: center; }
+.galerie figure:only-child { flex-basis: 180px; max-width: 180px; }
+.galerie img { width: 100%; height: auto; }
+.galerie figcaption { font-size: .8rem; color: var(--doux); margin-top: 4px; }
+.verdict img.tampon { display: block; width: 100%; max-width: 200px; height: auto; }
+.carte.jeu .verdict { flex: 0 0 auto; margin: 0; }
+.carte.jeu .verdict img.tampon { width: 96px; }
+.verdict img.sceau, section.carte > img.sceau { width: 96px; height: auto; vertical-align: middle; }

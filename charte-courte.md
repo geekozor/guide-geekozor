@@ -15,15 +15,26 @@ Il faut au moins 85/100 dans la presse et 85/100 chez les acheteurs vérifiés. 
 
 Un seul point raté, et c'est sans étoile.
 
+![Recalé par le Guide : verdict sans étoile](badges/recale.svg)
+
 ## Une, deux ou trois étoiles
 
 ⭐ à partir de 85, ⭐⭐ à partir de 90, ⭐⭐⭐ à partir de 95.
 
 ## Or ou argent
 
+![1 étoile d’or](badges/or-1.svg)
+![2 étoiles d’or](badges/or-2.svg)
+![3 étoiles d’or](badges/or-3.svg)
+![1 étoile d’argent](badges/argent-1.svg)
+![2 étoiles d’argent](badges/argent-2.svg)
+![3 étoiles d’argent](badges/argent-3.svg)
+
 L'or, c'est un jeu nickel dès sa sortie. L'argent, c'est un jeu qui a réparé ses erreurs, à condition que ça profite à ceux qui avaient déjà payé. L'argent ne devient jamais de l'or.
 
 ## Le Bon Plan
+
+![Bon Plan](badges/bon-plan.svg)
 
 Un jeu étoilé à 50 € ou moins. Le prix ne compte pas pour les étoiles, mais je l'affiche toujours.
 
