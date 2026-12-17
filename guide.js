@@ -43,6 +43,8 @@ function markdown(src) {
     if ((m = l.match(/^(#{1,6})\s+(.*)/))) {
       finPara(); finListes();
       out.push(`<h${m[1].length} id="${slug(m[2])}">${enLigne(m[2])}</h${m[1].length}>`);
+    } else if ((m = l.match(/^!\[(.*)\]\((.*)\)$/))) {
+      finPara(); finListes(); out.push(`<p><img class="badge-charte" src="${m[2]}" alt="${m[1]}" width="180" height="180"></p>`);
     } else if (/^\s*---+\s*$/.test(l)) {
       finPara(); finListes(); out.push('<hr>');
     } else if (l.trim().startsWith('|')) {

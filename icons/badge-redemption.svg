@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480" role="img" aria-labelledby="title desc"><title id="title">Badge Rédemption du Guide Geekozor</title><desc id="desc">Un sceau noir et or, traversé par une flèche montante vert menthe.</desc>
+<defs><linearGradient id="gold" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#f8dfa2"/><stop offset=".46" stop-color="#d5aa5e"/><stop offset="1" stop-color="#8f6331"/></linearGradient><linearGradient id="ink" x1="0%" y1="0%" x2="90%" y2="100%"><stop stop-color="#172638"/><stop offset=".58" stop-color="#0b101e"/><stop offset="1" stop-color="#0b0b1a"/></linearGradient><linearGradient id="mint" x1="0%" y1="100%" x2="100%" y2="0%"><stop stop-color="#49bb9b"/><stop offset="1" stop-color="#c5ffe5"/></linearGradient></defs>
+<path d="M240 30 380 78l49 89v125l-46 80-143 77-143-77-46-80V167l49-89z" fill="#060911" fill-opacity=".29" transform="translate(0 6)"/>
+<path d="M240 30 380 78l49 89v125l-46 80-143 77-143-77-46-80V167l49-89z" fill="url(#ink)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M240 46 369 90l45 81v117l-42 73-132 71-132-71-42-73V171l45-81z" fill="none" stroke="#ad8b56" stroke-width="1.5" opacity=".8"/>
+<path d="M240 61l7 7-7 7-7-7zM240 405l6 6-6 6-6-6z" fill="#d6b468"/>
+<path d="M162 219a86 86 0 1 1 102 49" fill="none" stroke="#395d5b" stroke-width="2.5" stroke-dasharray="3 7"/>
+<path d="M157 175a83 83 0 0 1 134-57M321 172a83 83 0 0 1-130 84" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+<path d="m156 215 36-36 32 27 69-69" fill="none" stroke="#07111a" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m156 215 36-36 32 27 69-69" fill="none" stroke="url(#mint)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M268 137h25v25" fill="none" stroke="#b9f5da" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="m122 301 5 5-5 5-5-5zM358 301l5 5-5 5-5-5z" fill="#bd9856"/>
+<path d="M139 306h202M178 377h124" stroke="#a98852" stroke-width="1.6" opacity=".6"/>
+<text x="240" y="350" fill="#fff1cd" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="35" letter-spacing="3.1">RÉDEMPTION</text>
+<text x="240" y="369" fill="#caa872" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="11.5" letter-spacing="3.05">GUIDE GEEKOZOR</text></svg>
