@@ -101,3 +101,6 @@ header.haut a.vers-accueil:hover, header.haut a.vers-accueil:focus-visible { col
 .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
 .badges .verdict { margin: 0; }
 .badges img.sceau { width: 160px; }
+/* Liste : étoiles et Bon Plan à la même taille, côte à côte */
+.carte.jeu .verdict { display: flex; align-items: center; gap: 12px; }
+.carte.jeu .verdict img.sceau { width: 120px; }
