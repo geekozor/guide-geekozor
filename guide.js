@@ -120,8 +120,9 @@ const pages = {
     const crit = Object.entries(config.eliminatoires).map(([cle, nom]) => {
       const c = j.eliminatoires?.[cle] || { statut: 'a_verifier' };
       const preuves = (c.preuves || []).map((p) => `<li>${lien(p.url, p.note || p.url)} <span class="doux">(${date(p.date)})</span></li>`).join('');
-      return `<div class="critere"><div><strong>${cle[0]}. ${esc(nom)}</strong> · <span class="etat e-${esc(c.statut)}">${esc(config.statuts_eliminatoire[c.statut] || c.statut)}</span></div>
-        ${c.texte ? `<div>${esc(c.texte)}</div>` : ''}${preuves ? `<ul class="preuves">${preuves}</ul>` : ''}</div>`;
+      const icone = { constate: '✕', non_constate: '✓' }[c.statut] || '?';
+      return `<div class="critere c-${esc(c.statut)}"><span class="icone" aria-hidden="true">${icone}</span><div><div><strong>${cle[0]}. ${esc(nom)}</strong> · <span class="etat e-${esc(c.statut)}">${esc(config.statuts_eliminatoire[c.statut] || c.statut)}</span></div>
+        ${c.texte ? `<div>${esc(c.texte)}</div>` : ''}${preuves ? `<ul class="preuves">${preuves}</ul>` : ''}</div></div>`;
     }).join('');
     const notes = (liste, presse) => liste?.length ? `<table><thead><tr><th>Plateforme</th><th>Source</th><th>Note</th><th>${presse ? 'Critiques' : 'Avis'}</th><th>Relevé le</th></tr></thead><tbody>`
       + liste.map((n) => `<tr><td>${esc(n.plateforme)}</td><td>${esc(n.source)}</td><td>${presse ? esc(n.note) + '/100' : `${esc(n.mesure)} → ${esc(n.sur_100)}/100`}</td><td>${esc((presse ? n.nb_critiques : n.nb_avis) ?? 'non relevé')}</td><td>${date(n.date)}</td></tr>`).join('')
@@ -129,14 +130,22 @@ const pages = {
 
     zone.innerHTML = `
       ${j.publie ? '' : '<p class="brouillon">BROUILLON : fiche non publiée</p>'}
-      <h1>${esc(j.titre)}</h1>
-      <p class="doux">${esc(j.editeur)} · ${(j.plateformes || []).map(esc).join(', ')}</p>
-      <section class="carte" aria-label="Verdict">
+      <header class="hero${/^(https:\/\/|images\/[\w.-]+$)/.test(j.image || '') ? '' : ' sans-cover'}">
+        ${/^(https:\/\/|images\/[\w.-]+$)/.test(j.image || '') ? `<img class="hero-img" src="${esc(j.image)}" alt="">` : ''}
+        <div class="hero-texte"><h1>${esc(j.titre)}</h1><p>${esc(j.editeur)}</p></div>
+      </header>
+      <ul class="faits">
+        <li><span>Sortie</span><strong>${date(j.dates?.sortie)}</strong></li>
+        <li><span>Prix standard</span><strong>${euros(j.prix_standard_eur)}</strong></li>
+        <li><span>Plateformes</span><strong>${(j.plateformes || []).map(esc).join(' · ')}</strong></li>
+      </ul>
+      <section class="carte verdict-carte" aria-label="Verdict">
         <div class="badges"><div class="verdict">${verdict(j, config)}</div>
         ${(j.distinctions || []).map((d) => config.visuels.distinctions[d] ? `<img class="sceau" src="${config.visuels.distinctions[d]}" alt="${esc(config.distinctions[d] || d)}" width="96" height="96">` : `<span class="pastille">${esc(config.distinctions[d] || d)}</span>`).join('')}</div>
         ${j.motifs?.length ? `<ul>${j.motifs.map((m) => `<li><strong>Motif :</strong> ${esc(m)}</li>`).join('')}</ul>` : ''}
         ${j.historique?.length ? `<p class="doux">${j.historique.map((h) => `${date(h.date)} : ${esc(h.texte)}`).join(' · ')}</p>` : ''}
         ${j.teste_personnellement ? '<p>🎮 <strong>Testé personnellement</strong></p>' : ''}
+        ${j.jugement_geekozor ? `<blockquote class="jugement"><p>« ${esc(j.jugement_geekozor)} »</p><footer>Geekozor</footer></blockquote>` : ''}
       </section>
       <p class="rappel">Un jeu sans étoile n'est pas forcément un mauvais jeu.</p>
       ${j.offre_actuelle ? `<section class="carte"><h2>Ce que l'acheteur obtient aujourd'hui</h2><p>${esc(j.offre_actuelle)}</p></section>` : ''}
@@ -151,7 +160,6 @@ const pages = {
       <section class="carte"><h2>Les dates</h2>
         <p>Sortie : <strong>${date(j.dates?.sortie)}</strong><br>Version évaluée : <strong>${esc(j.dates?.etat_evalue || '—')}</strong><br>Publication du verdict : <strong>${date(j.dates?.publication)}</strong></p>
       </section>
-      ${j.jugement_geekozor ? `<section class="carte"><h2>Le jugement de Geekozor</h2><p>${esc(j.jugement_geekozor)}</p></section>` : ''}
       ${j.avis_personnel ? `<section class="carte"><h2>Mon avis perso</h2><p class="doux">Hors verdict du Guide.</p><p>${esc(j.avis_personnel)}</p></section>` : ''}`;
   },
 
