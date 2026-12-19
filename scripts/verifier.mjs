@@ -27,7 +27,7 @@ export function verifier(j, fichier) {
   if (typeof j.prix_standard_eur !== 'number') pb.push('prix_standard_eur manquant');
   if (j.publie && !j.dates?.publication) pb.push('fiche publiée sans date de publication');
   for (const d of j.distinctions || []) if (!(d in config.distinctions)) pb.push(`distinction inconnue : ${d}`);
-  if (j.image && !/^https:\/\//.test(j.image)) pb.push('image : adresse https attendue');
+  if (j.image && !/^(https:\/\/|images\/[\w.-]+$)/.test(j.image)) pb.push('image : adresse https ou fichier images/ attendu');
   if (j.distinctions?.includes('bon_plan') && !etoile) pb.push('Bon Plan réservé aux jeux étoilés');
   if (j.distinctions?.includes('bon_plan') && j.prix_standard_eur > config.bon_plan_max_eur) pb.push(`Bon Plan mais prix > ${config.bon_plan_max_eur} €`);
 

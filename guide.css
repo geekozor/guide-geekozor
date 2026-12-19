@@ -115,3 +115,6 @@ a.carte.jeu { display: flex; flex-direction: column; padding: 0; margin: 0; over
 .carte.jeu .corps strong { font-size: 1.1rem; line-height: 1.25; }
 .carte.jeu .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0; font-size: 1.1rem; }
 .carte.jeu .verdict img.sceau, .carte.jeu .verdict img.tampon { width: 104px; height: auto; }
+/* Cartes : badges centrés, tampon Recalé aussi grand que les sceaux */
+.carte.jeu .verdict { justify-content: center; min-height: 104px; }
+.carte.jeu .verdict img.tampon { width: 170px; max-width: 100%; }
