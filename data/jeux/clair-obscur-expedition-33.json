@@ -17,7 +17,7 @@
   "prix_standard_eur": 49.99,
   "statut": "etoile",
   "etoiles": 2,
-  "type_etoile": "argent",
+  "type_etoile": "or",
   "distinctions": [
     "bon_plan"
   ],
@@ -25,7 +25,7 @@
   "eliminatoires": {
     "1_casse": {
       "statut": "non_constate",
-      "texte": "Blocages de progression confirmés au lancement, corrigés ensuite par des mises à jour gratuites. Sur le disque PS5 (1.000.101), les deux testeurs ont fini l'histoire hors ligne, mais ont dû fermer le jeu plusieurs fois (combat bloqué, personnage coincé) et, une fois, recharger une sauvegarde automatique antérieure. Sur le disque Xbox Series X, le combat contre la Peintresse s'est bloqué et il a fallu recharger une sauvegarde pour le refaire. Le patch gratuit 1.3.0 (12 juin 2025) corrige notamment un blocage au chargement des sauvegardes sur Xbox Series. Pouvoir finir le jeu ne veut pas dire que personne n'a dû recharger pour continuer : pas d'or, mais pas éliminatoire.",
+      "texte": "Blocages de progression confirmés au lancement, corrigés ensuite par des mises à jour gratuites. Sur le disque PS5 (1.000.101), les deux testeurs ont fini l'histoire hors ligne, mais ont dû fermer le jeu plusieurs fois (combat bloqué, personnage coincé) et, une fois, recharger une sauvegarde automatique antérieure. Sur le disque Xbox Series X, le combat contre la Peintresse s'est bloqué et il a fallu recharger une sauvegarde pour le refaire. Le patch gratuit 1.3.0 (12 juin 2025) corrige notamment un blocage au chargement des sauvegardes sur Xbox Series. Bugs signalés, non éliminatoires : le jeu se termine depuis le disque, hors ligne et sans patch.",
       "preuves": [
         {
           "url": "https://www.doesitplay.org/game/Clair%20Obscur%3A%20Expedition%2033/ps5/Base%20PS5?region=ESRB&version=Standard",
@@ -179,7 +179,7 @@
   ],
   "historique": [],
   "offre_actuelle": "L'aventure solo complète, sur le disque pour les boîtes console documentées. Les patchs gratuits corrigent des blocages et la nouvelle zone est gratuite. La Deluxe n'est pas nécessaire pour l'histoire.",
-  "jugement_geekozor": "Je lui donne deux étoiles d'argent. Le jeu est sur le disque et on a pu aller jusqu'au générique hors ligne, mais au lancement il fallait parfois fermer le jeu ou recharger une sauvegarde pour avancer. Sandfall a corrigé ça gratuitement, d'où l'argent. Et depuis septembre 2025, sur PC, tu peux garder un installateur GOG sans DRM et réinstaller le jeu sans dépendre de la boutique. Ça ne compte pas pour le lancement, mais pour la préservation, c'est un vrai plus.",
+  "jugement_geekozor": "Je lui donne deux étoiles d'or. Les blocages du lancement comptent, mais le jeu est sur le disque et on a pu aller jusqu'au générique hors ligne, sans patch. Et depuis septembre 2025, sur PC, tu peux garder un installateur GOG sans DRM et réinstaller le jeu sans dépendre de la boutique. Ça ne compte pas pour le lancement, mais pour la préservation, c'est un vrai plus.",
   "teste_personnellement": true,
   "avis_personnel": "J’ai fini le jeu et je pense qu’un jour, j’irai chercher le platine. Il en vaut vraiment la peine."
 }
