@@ -28,6 +28,7 @@ Aucun outil à installer à part Node. On ne touche jamais au HTML.
 - `eliminatoires` : les 6 motifs (`1_casse`, `2_contenu_reserve`, `3_pay_to_win`, `4_boite`, `5_compte`, `6_serveurs`), chacun `non_constate`, `constate` ou `a_verifier`
 - `signalements` : ce qui est signalé sans être éliminatoire (cosmétiques payants, jeu en avance, pas de version française), une phrase par élément
 - une preuve : `{ "url": "...", "date": "AAAA-MM-JJ", "note": "ce qu'elle montre" }`
+- `avis_personnel` : ton avis de joueur, affiché à part, hors verdict
 - `historique` : `[{ "date": "AAAA-MM-JJ", "texte": "Étoile d'or retirée : ..." }]`
 
 Une valeur que tu n'as pas : laisse vide ou mets `a_verifier` (la fiche reste « En attente »). N'invente rien.

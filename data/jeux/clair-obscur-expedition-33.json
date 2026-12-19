@@ -1,0 +1,185 @@
+{
+  "id": "clair-obscur-expedition-33",
+  "titre": "Clair Obscur: Expedition 33",
+  "publie": true,
+  "editeur": "Kepler Interactive (développement Sandfall Interactive ; Bandai Namco distribue les boîtes en Europe)",
+  "grand_editeur": false,
+  "plateformes": [
+    "PC",
+    "PS5",
+    "Xbox Series X|S"
+  ],
+  "dates": {
+    "sortie": "2025-04-24",
+    "etat_evalue": "Jeu de base au lancement, éditions Standard et Deluxe, disques standard nord-américains testés hors ligne (1.000.101). Correctifs et rééditions traités séparément.",
+    "publication": "2026-12-19"
+  },
+  "prix_standard_eur": 49.99,
+  "statut": "etoile",
+  "etoiles": 2,
+  "type_etoile": "argent",
+  "distinctions": [
+    "bon_plan"
+  ],
+  "motifs": [],
+  "eliminatoires": {
+    "1_casse": {
+      "statut": "non_constate",
+      "texte": "Blocages de progression confirmés au lancement, corrigés ensuite par des mises à jour gratuites. Sur le disque PS5 (1.000.101), les deux testeurs ont fini l'histoire hors ligne, mais ont dû fermer le jeu plusieurs fois (combat bloqué, personnage coincé) et, une fois, recharger une sauvegarde automatique antérieure. Sur le disque Xbox Series X, le combat contre la Peintresse s'est bloqué et il a fallu recharger une sauvegarde pour le refaire. Le patch gratuit 1.3.0 (12 juin 2025) corrige notamment un blocage au chargement des sauvegardes sur Xbox Series. Pouvoir finir le jeu ne veut pas dire que personne n'a dû recharger pour continuer : pas d'or, mais pas éliminatoire.",
+      "preuves": [
+        {
+          "url": "https://www.doesitplay.org/game/Clair%20Obscur%3A%20Expedition%2033/ps5/Base%20PS5?region=ESRB&version=Standard",
+          "date": "2026-12-19",
+          "note": "Test DoesItPlay du disque PS5"
+        },
+        {
+          "url": "https://www.doesitplay.org/game/Clair%20Obscur%3A%20Expedition%2033/seriesx/Xbox%20Series%20X?region=ESRB&version=Standard",
+          "date": "2026-12-19",
+          "note": "Test DoesItPlay du disque Xbox Series X : combat de la Peintresse bloqué"
+        },
+        {
+          "url": "https://www.expedition33.com/post/patch-1-3-0-is-now-live",
+          "date": "2026-12-19",
+          "note": "Patch 1.3.0 du 12 juin 2025, 297 corrections dont le blocage des sauvegardes Xbox"
+        }
+      ]
+    },
+    "2_contenu_reserve": {
+      "statut": "non_constate",
+      "texte": "Le supplément Deluxe donne des tenues et des coiffures, sans mission, zone ou mode exclusif. La zone ajoutée après la sortie vient de la mise à jour gratuite Thank You.",
+      "preuves": [
+        {
+          "url": "https://store.playstation.com/fr-fr/product/EP7579-PPSA17599_00-EXP33DX000000PS5",
+          "date": "2026-12-15",
+          "note": "Édition Deluxe sur le PlayStation Store"
+        },
+        {
+          "url": "https://www.expedition33.com/post/thank-you-update-available-now-thank-you-for-an-amazing-year",
+          "date": "2026-12-15",
+          "note": "Mise à jour gratuite Thank You"
+        }
+      ]
+    },
+    "3_pay_to_win": {
+      "statut": "non_constate",
+      "texte": "Les achats additionnels sont le pack cosmétique Deluxe et la musique, sans avantage de progression.",
+      "preuves": [
+        {
+          "url": "https://store.steampowered.com/app/1903340/Clair_Obscur_Expedition_33/",
+          "date": "2026-12-15",
+          "note": "DLC listés sur Steam"
+        }
+      ]
+    },
+    "4_boite": {
+      "statut": "non_constate",
+      "texte": "Sur PS5 et Xbox Series X standard ESRB, le jeu est sur le disque et la campagne a été terminée hors ligne en 1.000.101 (patch recommandé). La même version est documentée sur le standard PEGI allemand et la Mirror Edition européenne, sans test de fin hors ligne propre à ces tirages. Le Collector contient le jeu ; le Monolith Set est clairement vendu comme coffret d'objets sans jeu.",
+      "preuves": [
+        {
+          "url": "https://www.doesitplay.org/game/Clair%20Obscur%3A%20Expedition%2033/seriesx/Xbox%20Series%20X?region=ESRB&version=Standard",
+          "date": "2026-12-15",
+          "note": "Test DoesItPlay du disque Xbox Series X"
+        },
+        {
+          "url": "https://ogdb.eu/index.php?gameid=167464&section=game",
+          "date": "2026-12-15",
+          "note": "Standard PEGI, OGDB"
+        },
+        {
+          "url": "https://ogdb.eu/index.php?gameid=172650&section=game",
+          "date": "2026-12-15",
+          "note": "Mirror Edition PEGI, OGDB"
+        },
+        {
+          "url": "https://www.expedition33.com/monolith-set",
+          "date": "2026-12-15",
+          "note": "Monolith Set, vendu sans jeu"
+        }
+      ]
+    },
+    "5_compte": {
+      "statut": "non_constate",
+      "texte": "Pas d'obligation de compte au niveau du jeu sur les supports testés (les prérequis de configuration de la console Xbox sont à part). GOG propose un installateur PC hors ligne, sans DRM ni Galaxy obligatoire.",
+      "preuves": [
+        {
+          "url": "https://www.gog.com/en/game/clair_obscur_expedition_33",
+          "date": "2026-12-19",
+          "note": "Fiche GOG"
+        }
+      ]
+    },
+    "6_serveurs": {
+      "statut": "non_constate",
+      "texte": "Sans objet : aventure solo, sans dépendance à des serveurs de jeu.",
+      "preuves": [
+        {
+          "url": "https://www.playstation.com/fr-fr/games/clair-obscur--expedition-33/",
+          "date": "2026-12-15",
+          "note": "Fiche officielle PlayStation"
+        }
+      ]
+    }
+  },
+  "signalements": [
+    "Cosmétiques payants : oui, pack Deluxe.",
+    "Jouer en avance en payant plus : non constaté.",
+    "Version française : textes et voix en français, confirmés sur le disque PS5 testé.",
+    "Un code peut être nécessaire pour récupérer les cosmétiques du Collector, pas pour lancer le jeu de base.",
+    "Préservation PC : installateur GOG hors ligne sans DRM ni activation, disponible depuis le 25 septembre 2025 (cinq mois après le lancement, donc pas pris en compte pour l'état à la sortie).",
+    "Prix : 49,99 € en numérique (Xbox France) ; à la Fnac 45,99 € en boîte PS5 et 49,99 € en boîte Xbox Series X (prix variables, hors port)."
+  ],
+  "notes_presse": [
+    {
+      "plateforme": "PC",
+      "source": "Metacritic",
+      "note": 91,
+      "nb_critiques": 60,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "PS5",
+      "source": "Metacritic",
+      "note": 92,
+      "nb_critiques": 86,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "Xbox Series X|S",
+      "source": "Metacritic, Xbox Series X",
+      "note": 91,
+      "nb_critiques": 22,
+      "date": "2026-12-15"
+    }
+  ],
+  "notes_joueurs": [
+    {
+      "plateforme": "PC",
+      "source": "Steam (avis en anglais)",
+      "mesure": "96 % positifs",
+      "sur_100": 96,
+      "nb_avis": 105000,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "PS5",
+      "source": "PlayStation Store France",
+      "mesure": "4,83/5",
+      "sur_100": 96.6,
+      "nb_avis": 109000,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "Xbox Series X|S",
+      "source": "Microsoft Store (relevé indirect Lumiri, recoupé)",
+      "mesure": "4,7/5",
+      "sur_100": 94,
+      "nb_avis": 46000,
+      "date": "2026-12-15"
+    }
+  ],
+  "historique": [],
+  "offre_actuelle": "L'aventure solo complète, sur le disque pour les boîtes console documentées. Les patchs gratuits corrigent des blocages et la nouvelle zone est gratuite. La Deluxe n'est pas nécessaire pour l'histoire.",
+  "jugement_geekozor": "Je lui donne deux étoiles d'argent. Le jeu est sur le disque et on a pu aller jusqu'au générique hors ligne, mais au lancement il fallait parfois fermer le jeu ou recharger une sauvegarde pour avancer. Sandfall a corrigé ça gratuitement, d'où l'argent. Et depuis septembre 2025, sur PC, tu peux garder un installateur GOG sans DRM et réinstaller le jeu sans dépendre de la boutique. Ça ne compte pas pour le lancement, mais pour la préservation, c'est un vrai plus.",
+  "teste_personnellement": true,
+  "avis_personnel": "J’ai fini le jeu et je pense qu’un jour, j’irai chercher le platine. Il en vaut vraiment la peine."
+}

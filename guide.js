@@ -149,7 +149,8 @@ const pages = {
       <section class="carte"><h2>Les dates</h2>
         <p>Sortie : <strong>${date(j.dates?.sortie)}</strong><br>Version évaluée : <strong>${esc(j.dates?.etat_evalue || '—')}</strong><br>Publication du verdict : <strong>${date(j.dates?.publication)}</strong></p>
       </section>
-      ${j.jugement_geekozor ? `<section class="carte"><h2>Le jugement de Geekozor</h2><p>${esc(j.jugement_geekozor)}</p></section>` : ''}`;
+      ${j.jugement_geekozor ? `<section class="carte"><h2>Le jugement de Geekozor</h2><p>${esc(j.jugement_geekozor)}</p></section>` : ''}
+      ${j.avis_personnel ? `<section class="carte"><h2>Mon avis perso</h2><p class="doux">Hors verdict du Guide.</p><p>${esc(j.avis_personnel)}</p></section>` : ''}`;
   },
 
   async charte() {

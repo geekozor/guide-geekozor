@@ -1,5 +1,16 @@
 [
   {
+    "id": "clair-obscur-expedition-33",
+    "titre": "Clair Obscur: Expedition 33",
+    "statut": "etoile",
+    "distinctions": [
+      "bon_plan"
+    ],
+    "etoiles": 2,
+    "type_etoile": "argent",
+    "publie": true
+  },
+  {
     "id": "gta-6",
     "titre": "Grand Theft Auto VI",
     "statut": "sans_etoile",
