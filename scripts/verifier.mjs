@@ -27,6 +27,7 @@ export function verifier(j, fichier) {
   if (typeof j.prix_standard_eur !== 'number') pb.push('prix_standard_eur manquant');
   if (j.publie && !j.dates?.publication) pb.push('fiche publiée sans date de publication');
   for (const d of j.distinctions || []) if (!(d in config.distinctions)) pb.push(`distinction inconnue : ${d}`);
+  if (j.image && !/^https:\/\//.test(j.image)) pb.push('image : adresse https attendue');
   if (j.distinctions?.includes('bon_plan') && !etoile) pb.push('Bon Plan réservé aux jeux étoilés');
   if (j.distinctions?.includes('bon_plan') && j.prix_standard_eur > config.bon_plan_max_eur) pb.push(`Bon Plan mais prix > ${config.bon_plan_max_eur} €`);
 
@@ -94,7 +95,7 @@ for (const f of fichiers) {
   const pb = verifier(j, f);
   console.log(pb.length ? `⚠️  ${f} (${j.publie ? 'publié' : 'brouillon'})\n   - ${pb.join('\n   - ')}` : `✅ ${f} (${j.publie ? 'publié' : 'brouillon'})`);
   if (j.publie) erreurs += pb.length;
-  index.push({ id: j.id, titre: j.titre, statut: j.statut, distinctions: j.distinctions || [], etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie });
+  index.push({ id: j.id, titre: j.titre, image: j.image || null, statut: j.statut, distinctions: j.distinctions || [], etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie });
   if (j.publie) {
     mkdirSync(join(racine, 'jeux', j.id), { recursive: true });
     writeFileSync(join(racine, 'jeux', j.id, 'index.html'), pagePartage(j));

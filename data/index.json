@@ -2,6 +2,7 @@
   {
     "id": "clair-obscur-expedition-33",
     "titre": "Clair Obscur: Expedition 33",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/1903340/header.jpg",
     "statut": "etoile",
     "distinctions": [
       "bon_plan"
@@ -13,6 +14,7 @@
   {
     "id": "gta-6",
     "titre": "Grand Theft Auto VI",
+    "image": null,
     "statut": "sans_etoile",
     "distinctions": [],
     "etoiles": 0,
