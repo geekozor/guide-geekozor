@@ -97,3 +97,7 @@ header.haut a.vers-accueil:hover, header.haut a.vers-accueil:focus-visible { col
 .carte.jeu .verdict { flex: 0 0 auto; margin: 0; }
 .carte.jeu .verdict img.tampon { width: 96px; }
 .verdict img.sceau, section.carte > img.sceau { width: 96px; height: auto; vertical-align: middle; }
+/* Fiche : verdict et distinctions côte à côte, en grand */
+.badges { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.badges .verdict { margin: 0; }
+.badges img.sceau { width: 160px; }

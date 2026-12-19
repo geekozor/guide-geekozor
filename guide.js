@@ -130,8 +130,8 @@ const pages = {
       <h1>${esc(j.titre)}</h1>
       <p class="doux">${esc(j.editeur)} · ${(j.plateformes || []).map(esc).join(', ')}</p>
       <section class="carte" aria-label="Verdict">
-        <div class="verdict">${verdict(j, config)}</div>
-        ${(j.distinctions || []).map((d) => config.visuels.distinctions[d] ? `<img class="sceau" src="${config.visuels.distinctions[d]}" alt="${esc(config.distinctions[d] || d)}" width="96" height="96">` : `<span class="pastille">${esc(config.distinctions[d] || d)}</span>`).join('')}
+        <div class="badges"><div class="verdict">${verdict(j, config)}</div>
+        ${(j.distinctions || []).map((d) => config.visuels.distinctions[d] ? `<img class="sceau" src="${config.visuels.distinctions[d]}" alt="${esc(config.distinctions[d] || d)}" width="96" height="96">` : `<span class="pastille">${esc(config.distinctions[d] || d)}</span>`).join('')}</div>
         ${j.motifs?.length ? `<ul>${j.motifs.map((m) => `<li><strong>Motif :</strong> ${esc(m)}</li>`).join('')}</ul>` : ''}
         ${j.historique?.length ? `<p class="doux">${j.historique.map((h) => `${date(h.date)} : ${esc(h.texte)}`).join(' · ')}</p>` : ''}
         ${j.teste_personnellement ? '<p>🎮 <strong>Testé personnellement</strong></p>' : ''}
