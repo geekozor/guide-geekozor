@@ -34,6 +34,18 @@ Aucun outil à installer à part Node. On ne touche jamais au HTML.
 
 Une valeur que tu n'as pas : laisse vide ou mets `a_verifier` (la fiche reste « En attente »). N'invente rien.
 
+## Version anglaise (onglets FR | EN)
+
+Le site a deux onglets, FR et EN, en haut à droite. Le choix est retenu (même réglage que le site des jeux gratuits) ; `?lang=en` dans l'adresse ouvre directement en anglais.
+
+- **Fiche** : ajoute à la fin un bloc `"en"` avec la même forme que le français, mais seulement les textes : `editeur`, `dates.etat_evalue`, `motifs`, `eliminatoires.<motif>.texte`, `eliminatoires.<motif>.preuves[].note`, `signalements`, `notes_presse[].source`, `notes_joueurs[].source` / `mesure`, `offre_actuelle`, `jugement_geekozor`, `avis_personnel`, `historique[].texte`. Les listes gardent le même ordre que le français. Tout ce qui manque reste affiché en français. Exemple complet : `data/jeux/clair-obscur-expedition-33.json`. La vérification indique « pas encore traduite en anglais » quand le bloc manque (sans bloquer la publication).
+- **Chartes** : `charte.en.md` et `charte-courte.en.md`, à tenir à jour en même temps que les versions françaises.
+- **Noms des statuts et des motifs** : `data/config.json` → `en`.
+- **Journal** : une entrée peut avoir `"en": { "texte": "..." }`.
+- **Textes fixes du site** (boutons, titres) : dictionnaire `T.en` en haut de `guide.js`.
+
+Les visuels du dossier `badges/` restent en français dans les deux langues (seul leur texte alternatif est traduit).
+
 ## Les autres fichiers à modifier
 
 - `data/config.json` : seuils des niveaux (85/90/95), Bon Plan, minimum d'avis, liste des grands éditeurs, noms des motifs. À revoir à chaque nouvelle charte.

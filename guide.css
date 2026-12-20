@@ -143,3 +143,10 @@ a.carte.jeu { display: flex; flex-direction: column; padding: 0; margin: 0; over
 table { border-radius: 12px; }
 th, td { border: 0; border-bottom: 1px solid var(--bord); padding: 8px 10px; }
 tbody tr:hover { background: rgba(255,255,255,.03); }
+
+/* Onglets FR | EN (ajoutés par guide.js à la fin de l en-tête) */
+.langues { display: inline-flex; border: 1px solid var(--bord); border-radius: 999px; overflow: hidden; flex-shrink: 0; }
+.langues button { background: none; border: 0; color: var(--doux); font: 600 .8rem system-ui, sans-serif; padding: 6px 10px; min-height: 32px; cursor: pointer; }
+.langues button[aria-pressed="true"] { background: var(--or); color: #000; }
+.langues button:focus-visible { outline: 2px solid var(--or-clair); outline-offset: -2px; }
+@media (max-width: 420px) { header.haut { flex-wrap: wrap; } }

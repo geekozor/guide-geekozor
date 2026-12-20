@@ -182,5 +182,103 @@
   "offre_actuelle": "L'aventure solo complète, sur le disque pour les boîtes console documentées. Les patchs gratuits corrigent des blocages et la nouvelle zone est gratuite. La Deluxe n'est pas nécessaire pour l'histoire.",
   "jugement_geekozor": "Je lui donne deux étoiles d'or. Les blocages du lancement comptent, mais le jeu est sur le disque et on a pu aller jusqu'au générique hors ligne, sans patch. Et depuis septembre 2025, sur PC, tu peux garder un installateur GOG sans DRM et réinstaller le jeu sans dépendre de la boutique. Ça ne compte pas pour le lancement, mais pour la préservation, c'est un vrai plus.",
   "teste_personnellement": false,
-  "avis_personnel": "J’ai fini le jeu et je pense qu’un jour, j’irai chercher le platine. Il en vaut vraiment la peine."
+  "avis_personnel": "J’ai fini le jeu et je pense qu’un jour, j’irai chercher le platine. Il en vaut vraiment la peine.",
+  "en": {
+    "editeur": "Kepler Interactive (developed by Sandfall Interactive; Bandai Namco distributes the boxed copies in Europe)",
+    "dates": {
+      "etat_evalue": "Base game at launch, Standard and Deluxe editions, standard North American discs tested offline (1.000.101). Patches and re-releases handled separately."
+    },
+    "eliminatoires": {
+      "1_casse": {
+        "texte": "Progression blockers confirmed at launch, later fixed by free updates. On the PS5 disc (1.000.101), both testers finished the story offline, but had to close the game several times (battle stuck, character stuck) and, once, reload an earlier autosave. On the Xbox Series X disc, the Paintress fight froze and a save had to be reloaded to replay it. The free 1.3.0 patch (12 June 2025) notably fixes a freeze when loading saves on Xbox Series. Bugs reported, not deal-breakers: the game can be finished from the disc, offline and without a patch.",
+        "preuves": [
+          {
+            "note": "DoesItPlay test of the PS5 disc"
+          },
+          {
+            "note": "DoesItPlay test of the Xbox Series X disc: Paintress fight froze"
+          },
+          {
+            "note": "Patch 1.3.0 of 12 June 2025, 297 fixes including the Xbox save freeze"
+          }
+        ]
+      },
+      "2_contenu_reserve": {
+        "texte": "The Deluxe upgrade gives outfits and hairstyles, with no exclusive mission, area or mode. The area added after launch comes from the free Thank You update.",
+        "preuves": [
+          {
+            "note": "Deluxe Edition on the PlayStation Store"
+          },
+          {
+            "note": "Free Thank You update"
+          }
+        ]
+      },
+      "3_pay_to_win": {
+        "texte": "The extra purchases are the Deluxe cosmetic pack and the soundtrack, with no progression advantage.",
+        "preuves": [
+          {
+            "note": "DLC listed on Steam"
+          }
+        ]
+      },
+      "4_boite": {
+        "texte": "On standard ESRB PS5 and Xbox Series X, the game is on the disc and the campaign was finished offline on 1.000.101 (patch recommended). The same version is documented on the German PEGI standard edition and the European Mirror Edition, without an offline completion test specific to those print runs. The Collector's Edition contains the game; the Monolith Set is clearly sold as a box of items without the game.",
+        "preuves": [
+          {
+            "note": "DoesItPlay test of the Xbox Series X disc"
+          },
+          {
+            "note": "PEGI standard edition, OGDB"
+          },
+          {
+            "note": "PEGI Mirror Edition, OGDB"
+          },
+          {
+            "note": "Monolith Set, sold without the game"
+          }
+        ]
+      },
+      "5_compte": {
+        "texte": "No game-level account requirement on the tested versions (Xbox console setup requirements are a separate matter). GOG offers an offline PC installer, with no DRM and no mandatory Galaxy.",
+        "preuves": [
+          {
+            "note": "GOG store page"
+          }
+        ]
+      },
+      "6_serveurs": {
+        "texte": "Not applicable: single-player adventure, with no dependence on game servers.",
+        "preuves": [
+          {
+            "note": "Official PlayStation page"
+          }
+        ]
+      }
+    },
+    "signalements": [
+      "Paid cosmetics: yes, the Deluxe pack.",
+      "Play early by paying more: not observed.",
+      "French version: French text and voices, confirmed on the tested PS5 disc.",
+      "A code may be needed to claim the Collector's Edition cosmetics, not to launch the base game.",
+      "PC preservation: offline GOG installer with no DRM or activation, available since 25 September 2025 (five months after launch, so not counted for the launch-day state).",
+      "Price: €49.99 digital (Xbox France); at Fnac, €45.99 boxed on PS5 and €49.99 boxed on Xbox Series X (prices vary, shipping not included)."
+    ],
+    "notes_joueurs": [
+      {
+        "source": "Steam (English-language reviews)",
+        "mesure": "96% positive"
+      },
+      {
+        "mesure": "4.83/5"
+      },
+      {
+        "source": "Microsoft Store (indirect reading via Lumiri, cross-checked)",
+        "mesure": "4.7/5"
+      }
+    ],
+    "offre_actuelle": "The complete single-player adventure, on the disc for the documented console boxes. Free patches fix the blockers and the new area is free. The Deluxe isn't needed for the story.",
+    "jugement_geekozor": "I'm giving it two gold stars. The launch blockers count, but the game is on the disc and we could reach the credits offline, without a patch. And since September 2025, on PC, you can keep a DRM-free GOG installer and reinstall the game without depending on the store. That doesn't count for launch, but for preservation it's a real plus.",
+    "avis_personnel": "I've finished the game and I think one day I'll go for the platinum. It's really worth it."
+  }
 }

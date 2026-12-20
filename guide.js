@@ -3,24 +3,99 @@
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const lien = (url, texte) => /^https?:\/\//.test(url || '') ? `<a href="${esc(url)}" rel="noopener" target="_blank">${esc(texte || url)}</a>` : esc(texte || '');
-const date = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
-const euros = (n) => n == null ? '—' : n.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 const lire = (url) => fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(url); return url.endsWith('.json') ? r.json() : r.text(); });
 const params = new URLSearchParams(location.search);
 const voirBrouillons = params.has('brouillon');
 
+// ---------- Langue : même clé « langue » que le site des jeux gratuits (même domaine), donc le choix suit d'un site à l'autre ----------
+const memoire = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const voulue = params.get('lang') || memoire.get('langue') || (navigator.language || 'fr').slice(0, 2);
+const langue = voulue === 'fr' ? 'fr' : 'en'; // it/de/es des jeux gratuits : anglais ici
+if (params.has('lang')) memoire.set('langue', langue);
+const EN = langue === 'en';
+const locale = EN ? 'en-GB' : 'fr-FR';
+const date = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
+const euros = (n) => n == null ? '—' : n.toLocaleString(locale, { style: 'currency', currency: 'EUR' });
+// Le bloc "en" d'une fiche (ou de config.json) a la même forme que le français ; tout champ absent reste en français
+const fusion = (a, b) => b == null ? a
+  : Array.isArray(a) && Array.isArray(b) ? a.map((x, i) => fusion(x, b[i]))
+  : a && b && typeof a === 'object' && typeof b === 'object' ? Object.fromEntries(Object.keys({ ...a, ...b }).map((k) => [k, fusion(a[k], b[k])]))
+  : b;
+const traduit = (o) => EN ? fusion(o, o?.en) : o;
+
+const T = {
+  fr: {
+    nEtoiles: (n, type) => `${n} ${type.toLowerCase()}`, etoile: 'Étoile', recale: 'recalé par le Guide', brouillon: '(brouillon)',
+    aucunFiltre: 'Aucun jeu ne correspond.', aucunJeu: 'Aucun jeu évalué pour le moment.', introuvable: 'Jeu introuvable.',
+    nonPubliee: 'Cette fiche n\'est pas encore publiée.', titreEtoiles: (n) => `${n} étoile(s)`, plateforme: 'Plateforme', source: 'Source',
+    note: 'Note', critiques: 'Critiques', avis: 'Avis', releve: 'Relevé le', nonReleve: 'non relevé', pasReleve: 'Pas encore relevé.',
+    bandeauBrouillon: 'BROUILLON : fiche non publiée', sortie: 'Sortie', prixStandard: 'Prix standard', plateformes: 'Plateformes',
+    verdict: 'Verdict', motif: 'Motif :', teste: 'Testé personnellement', citation: (s) => `« ${s} »`,
+    rappel: 'Un jeu sans étoile n\'est pas forcément un mauvais jeu.', offre: 'Ce que l\'acheteur obtient aujourd\'hui', excellent: 'Reconnu excellent ?',
+    seuils: (s) => `Il faut au moins <strong>${s[0]}/100 en presse et chez les acheteurs vérifiés</strong>, sur chaque plateforme (⭐⭐ : ${s[1]}, ⭐⭐⭐ : ${s[2]}).`,
+    prixEdition: (p) => `Prix de l'édition standard : <strong>${p}</strong>. Le prix ne compte pas pour les étoiles.`,
+    presse: 'Presse', acheteurs: 'Acheteurs vérifiés', motifs6: 'Les 6 motifs éliminatoires', signale: 'Signalé, sans être éliminatoire',
+    dates: 'Les dates', version: 'Version évaluée', publication: 'Publication du verdict', avisPerso: 'Mon avis perso', horsVerdict: 'Hors verdict du Guide.',
+    unePage: 'Le guide en une page', complete: 'La charte complète', sommaire: 'Sommaire', charte: 'Charte', fiche: 'Fiche',
+    journalVide: 'Aucune correction ni évolution pour le moment.', erreur: 'Impossible de charger les données. Réessaie dans un instant.',
+    titreAccueil: 'Guide Geekozor : les jeux excellents et irréprochables', titreJournal: 'Corrections et évolutions',
+  },
+  en: {
+    nEtoiles: (n, type) => `${n} ${type.toLowerCase()}${n > 1 ? 's' : ''}`, etoile: 'Star', recale: 'rejected by the Guide', brouillon: '(draft)',
+    aucunFiltre: 'No game matches.', aucunJeu: 'No game reviewed yet.', introuvable: 'Game not found.',
+    nonPubliee: 'This page isn\'t published yet.', titreEtoiles: (n) => `${n} star${n > 1 ? 's' : ''}`, plateforme: 'Platform', source: 'Source',
+    note: 'Score', critiques: 'Reviews', avis: 'Ratings', releve: 'Checked on', nonReleve: 'not checked', pasReleve: 'Not checked yet.',
+    bandeauBrouillon: 'DRAFT: unpublished page', sortie: 'Release', prixStandard: 'Standard price', plateformes: 'Platforms',
+    verdict: 'Verdict', motif: 'Reason:', teste: 'Played by me', citation: (s) => `“${s}”`,
+    rappel: 'A game without a star isn\'t necessarily a bad game.', offre: 'What the buyer gets today', excellent: 'Recognised as excellent?',
+    seuils: (s) => `It needs at least <strong>${s[0]}/100 from critics and from verified buyers</strong>, on every platform (⭐⭐: ${s[1]}, ⭐⭐⭐: ${s[2]}).`,
+    prixEdition: (p) => `Standard edition price: <strong>${p}</strong>. Price doesn't count towards stars.`,
+    presse: 'Critics', acheteurs: 'Verified buyers', motifs6: 'The 6 deal-breakers', signale: 'Flagged, but not a deal-breaker',
+    dates: 'Dates', version: 'Version reviewed', publication: 'Verdict published', avisPerso: 'My personal take', horsVerdict: 'Not part of the Guide\'s verdict.',
+    unePage: 'The guide on one page', complete: 'The full charter', sommaire: 'Contents', charte: 'Charter', fiche: 'Game page',
+    journalVide: 'No corrections or changes yet.', erreur: 'Couldn\'t load the data. Try again in a moment.',
+    titreAccueil: 'Geekozor Guide: games that are excellent and flawless', titreJournal: 'Corrections and changes',
+    // Textes fixes des pages HTML (attribut data-t) : le français reste écrit dans le HTML
+    accueilSite: '← Home', accueilSiteTitre: 'Geekozor site home', lesJeux: 'The games', journal: 'Corrections and changes',
+    titreGuide: 'The Geekozor Guide', question: 'If I buy this game today, am I getting ripped off?',
+    promesse: '⭐ A star for games that are <strong>excellent</strong>, according to critics and verified buyers.<br>✅ And <strong>flawless on launch day</strong>: none of the 6 deal-breakers.<br>👑 Stars stay rare, and every verdict is sourced and dated.',
+    rechercher: 'Search for a game', filtrer: 'Filter by verdict', tous: 'All', etoiles: '⭐ Starred', sansEtoile: 'No star', enAttente: 'Pending', redemption: 'Redemption',
+    journalIntro: 'Every correction to a game page and every change to the charter is dated here.',
+  },
+};
+const t = (k, ...a) => { const v = T[langue][k] ?? T.fr[k]; return typeof v === 'function' ? v(...a) : v; };
+
+function traduirePage() {
+  document.documentElement.lang = langue;
+  if (EN) {
+    document.querySelectorAll('[data-t]').forEach((el) => { el.innerHTML = t(el.dataset.t); });
+    document.querySelectorAll('[data-t-titre]').forEach((el) => { el.title = t(el.dataset.tTitre); });
+    document.querySelectorAll('[data-t-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.tAria)); });
+    document.querySelectorAll('[data-t-ph]').forEach((el) => { el.placeholder = t(el.dataset.tPh); el.setAttribute('aria-label', el.placeholder); });
+  }
+  // Onglets FR | EN dans l'en-tête : changer de langue recharge la page (tout est relu dans la bonne langue)
+  document.querySelector('header.haut').insertAdjacentHTML('beforeend', `<div class="langues" role="group" aria-label="Langue / Language">${['fr', 'en'].map((l) =>
+    `<button type="button" lang="${l}" data-l="${l}" aria-pressed="${l === langue}">${l.toUpperCase()}</button>`).join('')}</div>`);
+  document.querySelectorAll('.langues button').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.l === langue) return;
+    memoire.set('langue', b.dataset.l);
+    const u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.href;
+  }));
+}
+traduirePage();
+
 // Verdict affiché en texte : les étoiles ont toujours un libellé lisible par les lecteurs d'écran
 function verdict(jeu, config) {
   if (jeu.statut === 'etoile') {
-    const n = jeu.etoiles || 1, type = config.types_etoile[jeu.type_etoile] || 'Étoile';
+    const n = jeu.etoiles || 1, type = config.types_etoile[jeu.type_etoile] || t('etoile');
     const sceau = config.visuels.etoiles[jeu.type_etoile]?.[n - 1];
-    if (sceau) return `<img class="sceau" src="${sceau}" alt="${n} ${esc(type.toLowerCase())}" width="96" height="96">`;
+    if (sceau) return `<img class="sceau" src="${sceau}" alt="${esc(t('nEtoiles', n, type))}" width="96" height="96">`;
     // Or ou argent : dit en toutes lettres, jamais seulement par la couleur
-    return `<span class="v-etoile ${esc(jeu.type_etoile || '')}" role="img" aria-label="${n} ${esc(type.toLowerCase())}${n > 1 ? ' (' + n + ' étoiles)' : ''}">${'★'.repeat(n)}</span>`
+    return `<span class="v-etoile ${esc(jeu.type_etoile || '')}" role="img" aria-label="${esc(t('nEtoiles', n, type))}">${'★'.repeat(n)}</span>`
       + (jeu.type_etoile ? `<span class="type-etoile">${esc(type)}</span>` : '');
   }
   // Recalé = tampon (jamais pour « En attente ») ; libellé gardé en texte alternatif
-  if (jeu.statut === 'sans_etoile') return `<img class="tampon" src="${config.visuels.sans_etoile}" alt="${esc(config.statuts.sans_etoile)} : recalé par le Guide" width="200" height="100">`;
+  if (jeu.statut === 'sans_etoile') return `<img class="tampon" src="${config.visuels.sans_etoile}" alt="${esc(config.statuts.sans_etoile)}${EN ? '' : ' '}: ${t('recale')}" width="200" height="100">`;
   return `<span class="v-${esc(jeu.statut)}">${esc(config.statuts[jeu.statut] || jeu.statut)}</span>`;
 }
 
@@ -83,7 +158,8 @@ function markdown(src) {
 // ---------- Pages ----------
 const pages = {
   async accueil() {
-    const [config, index] = await Promise.all([lire('data/config.json'), lire('data/index.json')]);
+    const [config, index] = await Promise.all([lire('data/config.json').then(traduit), lire('data/index.json')]);
+    document.title = t('titreAccueil');
     const jeux = index.filter((j) => j.publie || voirBrouillons);
     const liste = document.getElementById('liste'), recherche = document.getElementById('recherche');
     let filtre = 'tous';
@@ -93,9 +169,9 @@ const pages = {
       const vus = jeux.filter((j) => (filtre === 'tous' || j.statut === filtre || j.distinctions?.includes(filtre)) && norm(j.titre).includes(q));
       liste.innerHTML = vus.length ? vus.map((j) => `<a class="carte jeu" href="jeu.html?id=${encodeURIComponent(j.id)}${voirBrouillons ? '&brouillon' : ''}">
           ${/^(https:\/\/|images\/[\w.-]+$)/.test(j.image || '') ? `<img class="cover" src="${esc(j.image)}" alt="" loading="lazy">` : `<div class="cover sans-image">${esc(j.titre)}</div>`}
-          <div class="corps"><strong>${esc(j.titre)}${j.publie ? '' : ' <span class="doux">(brouillon)</span>'}</strong>
+          <div class="corps"><strong>${esc(j.titre)}${j.publie ? '' : ` <span class="doux">${t('brouillon')}</span>`}</strong>
           <span class="verdict">${verdict(j, config)}${(j.distinctions || []).map((d) => config.visuels.distinctions[d] ? `<img class="sceau" src="${config.visuels.distinctions[d]}" alt="${esc(config.distinctions[d] || d)}" width="96" height="96">` : `<span class="pastille">${esc(config.distinctions[d] || d)}</span>`).join('')}</span></div></a>`).join('')
-        : `<p class="doux">${jeux.length ? 'Aucun jeu ne correspond.' : 'Aucun jeu évalué pour le moment.'}</p>`;
+        : `<p class="doux">${t(jeux.length ? 'aucunFiltre' : 'aucunJeu')}</p>`;
     };
     document.querySelectorAll('.filtres button').forEach((b) => b.addEventListener('click', () => {
       filtre = b.dataset.f;
@@ -109,12 +185,12 @@ const pages = {
   async jeu() {
     const id = params.get('id') || '';
     const zone = document.getElementById('fiche');
-    if (!/^[a-z0-9-]+$/.test(id)) { zone.innerHTML = '<p>Jeu introuvable.</p>'; return; }
+    if (!/^[a-z0-9-]+$/.test(id)) { zone.innerHTML = `<p>${t('introuvable')}</p>`; return; }
     let config, j;
-    try { [config, j] = await Promise.all([lire('data/config.json'), lire(`data/jeux/${id}.json`)]); }
-    catch { zone.innerHTML = '<p>Jeu introuvable.</p>'; return; }
-    if (!j.publie && !voirBrouillons) { zone.innerHTML = '<p>Cette fiche n\'est pas encore publiée.</p>'; return; }
-    document.title = `${j.titre} : ${j.statut === 'etoile' ? j.etoiles + ' étoile(s)' : config.statuts[j.statut]} | Guide Geekozor`;
+    try { [config, j] = (await Promise.all([lire('data/config.json'), lire(`data/jeux/${id}.json`)])).map(traduit); }
+    catch { zone.innerHTML = `<p>${t('introuvable')}</p>`; return; }
+    if (!j.publie && !voirBrouillons) { zone.innerHTML = `<p>${t('nonPubliee')}</p>`; return; }
+    document.title = `${j.titre}${EN ? "" : " "}: ${j.statut === 'etoile' ? t('titreEtoiles', j.etoiles) : config.statuts[j.statut]} | Guide Geekozor`;
     const seuils = config.seuils_niveaux;
 
     const crit = Object.entries(config.eliminatoires).map(([cle, nom]) => {
@@ -124,68 +200,69 @@ const pages = {
       return `<div class="critere c-${esc(c.statut)}"><span class="icone" aria-hidden="true">${icone}</span><div><div><strong>${cle[0]}. ${esc(nom)}</strong> · <span class="etat e-${esc(c.statut)}">${esc(config.statuts_eliminatoire[c.statut] || c.statut)}</span></div>
         ${c.texte ? `<div>${esc(c.texte)}</div>` : ''}${preuves ? `<ul class="preuves">${preuves}</ul>` : ''}</div></div>`;
     }).join('');
-    const notes = (liste, presse) => liste?.length ? `<table><thead><tr><th>Plateforme</th><th>Source</th><th>Note</th><th>${presse ? 'Critiques' : 'Avis'}</th><th>Relevé le</th></tr></thead><tbody>`
-      + liste.map((n) => `<tr><td>${esc(n.plateforme)}</td><td>${esc(n.source)}</td><td>${presse ? esc(n.note) + '/100' : `${esc(n.mesure)} → ${esc(n.sur_100)}/100`}</td><td>${esc((presse ? n.nb_critiques : n.nb_avis) ?? 'non relevé')}</td><td>${date(n.date)}</td></tr>`).join('')
-      + '</tbody></table>' : '<p class="doux">Pas encore relevé.</p>';
+    const notes = (liste, presse) => liste?.length ? `<table><thead><tr><th>${t('plateforme')}</th><th>${t('source')}</th><th>${t('note')}</th><th>${t(presse ? 'critiques' : 'avis')}</th><th>${t('releve')}</th></tr></thead><tbody>`
+      + liste.map((n) => `<tr><td>${esc(n.plateforme)}</td><td>${esc(n.source)}</td><td>${presse ? esc(n.note) + '/100' : `${esc(n.mesure)} → ${esc(n.sur_100)}/100`}</td><td>${esc((presse ? n.nb_critiques : n.nb_avis) ?? t('nonReleve'))}</td><td>${date(n.date)}</td></tr>`).join('')
+      + '</tbody></table>' : `<p class="doux">${t('pasReleve')}</p>`;
 
     zone.innerHTML = `
-      ${j.publie ? '' : '<p class="brouillon">BROUILLON : fiche non publiée</p>'}
+      ${j.publie ? '' : `<p class="brouillon">${t('bandeauBrouillon')}</p>`}
       <header class="hero${/^(https:\/\/|images\/[\w.-]+$)/.test(j.image || '') ? '' : ' sans-cover'}">
         ${/^(https:\/\/|images\/[\w.-]+$)/.test(j.image || '') ? `<img class="hero-img" src="${esc(j.image)}" alt="">` : ''}
         <div class="hero-texte"><h1>${esc(j.titre)}</h1><p>${esc(j.editeur)}</p></div>
       </header>
       <ul class="faits">
-        <li><span>Sortie</span><strong>${date(j.dates?.sortie)}</strong></li>
-        <li><span>Prix standard</span><strong>${euros(j.prix_standard_eur)}</strong></li>
-        <li><span>Plateformes</span><strong>${(j.plateformes || []).map(esc).join(' · ')}</strong></li>
+        <li><span>${t('sortie')}</span><strong>${date(j.dates?.sortie)}</strong></li>
+        <li><span>${t('prixStandard')}</span><strong>${euros(j.prix_standard_eur)}</strong></li>
+        <li><span>${t('plateformes')}</span><strong>${(j.plateformes || []).map(esc).join(' · ')}</strong></li>
       </ul>
-      <section class="carte verdict-carte" aria-label="Verdict">
+      <section class="carte verdict-carte" aria-label="${t('verdict')}">
         <div class="badges"><div class="verdict">${verdict(j, config)}</div>
         ${(j.distinctions || []).map((d) => config.visuels.distinctions[d] ? `<img class="sceau" src="${config.visuels.distinctions[d]}" alt="${esc(config.distinctions[d] || d)}" width="96" height="96">` : `<span class="pastille">${esc(config.distinctions[d] || d)}</span>`).join('')}</div>
-        ${j.motifs?.length ? `<ul>${j.motifs.map((m) => `<li><strong>Motif :</strong> ${esc(m)}</li>`).join('')}</ul>` : ''}
+        ${j.motifs?.length ? `<ul>${j.motifs.map((m) => `<li><strong>${t('motif')}</strong> ${esc(m)}</li>`).join('')}</ul>` : ''}
         ${j.historique?.length ? `<p class="doux">${j.historique.map((h) => `${date(h.date)} : ${esc(h.texte)}`).join(' · ')}</p>` : ''}
-        ${j.teste_personnellement ? '<p>🎮 <strong>Testé personnellement</strong></p>' : ''}
-        ${j.jugement_geekozor ? `<blockquote class="jugement"><p>« ${esc(j.jugement_geekozor)} »</p><footer>Geekozor</footer></blockquote>` : ''}
+        ${j.teste_personnellement ? `<p>🎮 <strong>${t('teste')}</strong></p>` : ''}
+        ${j.jugement_geekozor ? `<blockquote class="jugement"><p>${t('citation', esc(j.jugement_geekozor))}</p><footer>Geekozor</footer></blockquote>` : ''}
       </section>
-      <p class="rappel">Un jeu sans étoile n'est pas forcément un mauvais jeu.</p>
-      ${j.offre_actuelle ? `<section class="carte"><h2>Ce que l'acheteur obtient aujourd'hui</h2><p>${esc(j.offre_actuelle)}</p></section>` : ''}
-      <section class="carte"><h2>Reconnu excellent ?</h2>
-        <p>Il faut au moins <strong>${seuils[0]}/100 en presse et chez les acheteurs vérifiés</strong>, sur chaque plateforme (⭐⭐ : ${seuils[1]}, ⭐⭐⭐ : ${seuils[2]}).<br>
-        Prix de l'édition standard : <strong>${euros(j.prix_standard_eur)}</strong>. Le prix ne compte pas pour les étoiles.</p>
-        <h3>Presse</h3>${notes(j.notes_presse, true)}
-        <h3>Acheteurs vérifiés</h3>${notes(j.notes_joueurs, false)}
+      <p class="rappel">${t('rappel')}</p>
+      ${j.offre_actuelle ? `<section class="carte"><h2>${t('offre')}</h2><p>${esc(j.offre_actuelle)}</p></section>` : ''}
+      <section class="carte"><h2>${t('excellent')}</h2>
+        <p>${t('seuils', seuils)}<br>
+        ${t('prixEdition', euros(j.prix_standard_eur))}</p>
+        <h3>${t('presse')}</h3>${notes(j.notes_presse, true)}
+        <h3>${t('acheteurs')}</h3>${notes(j.notes_joueurs, false)}
       </section>
-      <section class="carte"><h2>Les 6 motifs éliminatoires</h2>${crit}</section>
-      ${j.signalements?.length ? `<section class="carte"><h2>Signalé, sans être éliminatoire</h2><ul>${j.signalements.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
-      <section class="carte"><h2>Les dates</h2>
-        <p>Sortie : <strong>${date(j.dates?.sortie)}</strong><br>Version évaluée : <strong>${esc(j.dates?.etat_evalue || '—')}</strong><br>Publication du verdict : <strong>${date(j.dates?.publication)}</strong></p>
+      <section class="carte"><h2>${t('motifs6')}</h2>${crit}</section>
+      ${j.signalements?.length ? `<section class="carte"><h2>${t('signale')}</h2><ul>${j.signalements.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+      <section class="carte"><h2>${t('dates')}</h2>
+        <p>${t('sortie')}${EN ? '' : ' '}: <strong>${date(j.dates?.sortie)}</strong><br>${t('version')}${EN ? '' : ' '}: <strong>${esc(j.dates?.etat_evalue || '—')}</strong><br>${t('publication')}${EN ? '' : ' '}: <strong>${date(j.dates?.publication)}</strong></p>
       </section>
-      ${j.avis_personnel ? `<section class="carte"><h2>Mon avis perso</h2><p class="doux">Hors verdict du Guide.</p><p>${esc(j.avis_personnel)}</p></section>` : ''}`;
+      ${j.avis_personnel ? `<section class="carte"><h2>${t('avisPerso')}</h2><p class="doux">${t('horsVerdict')}</p><p>${esc(j.avis_personnel)}</p></section>` : ''}`;
   },
 
   async charte() {
     const courte = params.has('courte');
-    const texte = await lire(courte ? 'charte-courte.md' : 'charte.md');
+    const texte = await lire((courte ? 'charte-courte' : 'charte') + (EN ? '.en' : '') + '.md');
     const zone = document.getElementById('charte');
     zone.innerHTML = markdown(texte);
-    document.title = (courte ? 'Le guide en une page' : 'La charte complète') + ' | Guide Geekozor';
+    document.title = t(courte ? 'unePage' : 'complete') + ' | Guide Geekozor';
     const version = texte.match(/^Version (.+?)\.?\s*$/m);
     if (version) document.getElementById('version').textContent = 'Version ' + version[1];
     if (!courte) {
       const titres = [...zone.querySelectorAll('h2, h3')];
-      document.getElementById('sommaire').innerHTML = '<h2>Sommaire</h2>' + titres.map((h) => `<a class="n${h.tagName[1]}" href="#${h.id}">${h.textContent}</a>`).join('');
+      document.getElementById('sommaire').innerHTML = `<h2>${t('sommaire')}</h2>` + titres.map((h) => `<a class="n${h.tagName[1]}" href="#${h.id}">${h.textContent}</a>`).join('');
     }
   },
 
   async journal() {
-    const entrees = (await lire('data/journal.json')).sort((a, b) => b.date.localeCompare(a.date));
+    document.title = t('titreJournal') + ' | Guide Geekozor';
+    const entrees = (await lire('data/journal.json')).map(traduit).sort((a, b) => b.date.localeCompare(a.date));
     document.getElementById('journal').innerHTML = entrees.length
-      ? entrees.map((e) => `<div class="carte"><strong>${date(e.date)}</strong> · ${e.type === 'charte' ? 'Charte' : `Fiche <a href="jeu.html?id=${encodeURIComponent(e.id)}">${esc(e.titre || e.id)}</a>`}<p>${esc(e.texte)}</p></div>`).join('')
-      : '<p class="doux">Aucune correction ni évolution pour le moment.</p>';
+      ? entrees.map((e) => `<div class="carte"><strong>${date(e.date)}</strong> · ${e.type === 'charte' ? t('charte') : `${t('fiche')} <a href="jeu.html?id=${encodeURIComponent(e.id)}">${esc(e.titre || e.id)}</a>`}<p>${esc(e.texte)}</p></div>`).join('')
+      : `<p class="doux">${t('journalVide')}</p>`;
   },
 };
 
 pages[document.body.dataset.page]().catch((e) => {
   console.error(e);
-  document.querySelector('main').insertAdjacentHTML('beforeend', '<p>Impossible de charger les données. Réessaie dans un instant.</p>');
+  document.querySelector('main').insertAdjacentHTML('beforeend', `<p>${t('erreur')}</p>`);
 });

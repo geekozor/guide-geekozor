@@ -93,7 +93,9 @@ for (const f of fichiers) {
   let j;
   try { j = lireJson('data/jeux/' + f); } catch (e) { console.log(`❌ ${f} : JSON invalide (${e.message})`); erreurs++; continue; }
   const pb = verifier(j, f);
-  console.log(pb.length ? `⚠️  ${f} (${j.publie ? 'publié' : 'brouillon'})\n   - ${pb.join('\n   - ')}` : `✅ ${f} (${j.publie ? 'publié' : 'brouillon'})`);
+  // Rappel seulement, sans bloquer : sans bloc "en", la fiche s'affiche en français sur l'onglet EN
+  const etat = (j.publie ? 'publié' : 'brouillon') + (j.en ? '' : ', pas encore traduite en anglais');
+  console.log(pb.length ? `⚠️  ${f} (${etat})\n   - ${pb.join('\n   - ')}` : `✅ ${f} (${etat})`);
   if (j.publie) erreurs += pb.length;
   index.push({ id: j.id, titre: j.titre, image: j.image || null, statut: j.statut, distinctions: j.distinctions || [], etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie });
   if (j.publie) {

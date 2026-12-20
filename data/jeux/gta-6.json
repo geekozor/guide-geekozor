@@ -178,5 +178,113 @@
   "historique": [],
   "offre_actuelle": "Une licence à télécharger pour la campagne solo de Jason et Lucia. Acheter la boîte ne donne pas une version jouable depuis un disque.",
   "jugement_geekozor": "",
-  "teste_personnellement": false
+  "teste_personnellement": false,
+  "en": {
+    "dates": {
+      "etat_evalue": "Single-player campaign sold at launch in France, Standard and Ultimate editions (exact build number to be checked). Later patches listed separately."
+    },
+    "motifs": [
+      "On both PS5 and Xbox Series, the Standard box contains a download code, but no playable disc."
+    ],
+    "eliminatoires": {
+      "1_casse": {
+        "texte": "Progression and save bugs were fixed after launch. How often they occurred isn't known.",
+        "preuves": [
+          {
+            "note": "Rockstar launch notes of 23 November, PS5 and Xbox Series"
+          },
+          {
+            "note": "Notes updated on 8 December: further fixes after release"
+          }
+        ]
+      },
+      "2_contenu_reserve": {
+        "texte": "The Ultimate Edition unlocks usable vehicles in single-player, notably the Crest kayak from chapter 1, and exclusive businesses: not just skins. A Standard Edition buyer can get it through the paid €20 upgrade. The Vintage Vice City pack given away at launch also included a car and a garage; it is now sold separately for €4.99. The month of GTA+ included with digital copies isn't counted as exclusive single-player content.",
+        "preuves": [
+          {
+            "note": "Official edition comparison, Rockstar"
+          },
+          {
+            "note": "In-game unlock guide, GamesRadar+"
+          },
+          {
+            "note": "Price of both add-ons on the Xbox Store"
+          }
+        ]
+      },
+      "3_pay_to_win": {
+        "texte": "Single-player bonuses and purchases are offered; playable content behind a surcharge is covered in point 2. No paid loot boxes or purchasable competitive advantage found in the version reviewed.",
+        "preuves": [
+          {
+            "note": "Editions and bonus content, Rockstar"
+          },
+          {
+            "note": "Xbox page for the single-player game"
+          }
+        ]
+      },
+      "4_boite": {
+        "texte": "PS5 and Xbox Series X|S: the Standard box contains a code to download the game and no disc. The poster in the boxed edition doesn't change that. Rockstar doesn't offer a complete boxed copy at launch. Major publisher: a real box is mandatory. This point alone rules out the star.",
+        "preuves": [
+          {
+            "note": "Rockstar Support, section about the box"
+          },
+          {
+            "note": "PlayStation Support"
+          },
+          {
+            "note": "Unboxing reported by Numerama"
+          }
+        ]
+      },
+      "5_compte": {
+        "texte": "An internet connection and a platform account are needed to claim and download the licence, including with the boxed code. After installation and setting up offline sharing on PS5 or the home Xbox, single-player is playable offline. No Rockstar account requirement observed to launch single-player under these conditions.",
+        "preuves": [
+          {
+            "note": "PlayStation Store France: offline play enabled"
+          },
+          {
+            "note": "PS5 and Xbox procedure documented by Shacknews"
+          },
+          {
+            "note": "Activation conditions, Rockstar"
+          }
+        ]
+      },
+      "6_serveurs": {
+        "texte": "Out of scope at launch: GTA VI is sold as a single-player game. The GTA Online tied to GTA V, mentioned in the GTA+ perks, isn't a mode included in this version. To be reassessed if a separate mode is released.",
+        "preuves": [
+          {
+            "note": "Official Xbox page"
+          },
+          {
+            "note": "Edition announcement by Take-Two"
+          }
+        ]
+      }
+    },
+    "signalements": [
+      "Paid cosmetics: yes, for example outfits, hairstyles and a weapon pattern in the Vintage Vice City pack (the car and garage aren't counted as mere cosmetics).",
+      "Play early by paying more: not observed. Preloading doesn't let you play before the unlock time.",
+      "French version: French text, English voices, no French dub on PS5. On Xbox, the text/voice details are still to be confirmed.",
+      "Standard edition price: €79.99 digital (PlayStation Store and Xbox Store France) and €79.99 boxed (PS5 at Fnac; Xbox Series at Micromania according to a third-party reading of 14 December, not checked with the retailer). Either way, it's a code in a box."
+    ],
+    "notes_presse": [
+      {
+        "source": "Metacritic (indirect reading via GTA 6 DB and GTA Map)"
+      },
+      {
+        "source": "Metacritic, Xbox Series X (indirect reading via GTA Map, cross-checked with HUDwire)"
+      }
+    ],
+    "notes_joueurs": [
+      {
+        "mesure": "4.75/5"
+      },
+      {
+        "mesure": "4.6/5"
+      }
+    ],
+    "offre_actuelle": "A downloadable licence for Jason and Lucia's single-player campaign. Buying the box doesn't give you a version playable from a disc."
+  }
 }

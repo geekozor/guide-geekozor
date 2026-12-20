@@ -42,5 +42,33 @@
       "bon_plan": "badges/bon-plan.svg",
       "redemption": "badges/redemption.svg"
     }
+  },
+  "en": {
+    "statuts": {
+      "etoile": "Starred",
+      "sans_etoile": "No star",
+      "en_attente": "Pending"
+    },
+    "types_etoile": {
+      "or": "Gold star",
+      "argent": "Silver star"
+    },
+    "eliminatoires": {
+      "1_casse": "The game launches broken",
+      "2_contenu_reserve": "Playable content locked to pre-orders or a pricier edition",
+      "3_pay_to_win": "Pay-to-win or paid loot boxes",
+      "4_boite": "The box doesn't contain the game",
+      "5_compte": "Account or connection required for solo or local play",
+      "6_serveurs": "Paid online game with no plan for when the servers shut down"
+    },
+    "statuts_eliminatoire": {
+      "non_constate": "Not observed",
+      "constate": "Observed",
+      "a_verifier": "To be checked"
+    },
+    "distinctions": {
+      "bon_plan": "Good Deal",
+      "redemption": "Redemption"
+    }
   }
 }
