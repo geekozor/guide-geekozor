@@ -2,7 +2,7 @@
   "id": "clair-obscur-expedition-33",
   "titre": "Clair Obscur: Expedition 33",
   "image": "https://cdn.akamai.steamstatic.com/steam/apps/1903340/header.jpg",
-  "publie": false,
+  "publie": true,
   "editeur": "Kepler Interactive (développement Sandfall Interactive ; Bandai Namco distribue les boîtes en Europe)",
   "grand_editeur": false,
   "plateformes": [
@@ -13,7 +13,7 @@
   "dates": {
     "sortie": "2025-04-24",
     "etat_evalue": "Jeu de base au lancement, éditions Standard et Deluxe, disques standard nord-américains testés hors ligne (1.000.101). Correctifs et rééditions traités séparément.",
-    "publication": "2026-12-19"
+    "publication": "2026-12-20"
   },
   "prix_standard_eur": 49.99,
   "statut": "etoile",
