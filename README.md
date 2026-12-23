@@ -16,6 +16,8 @@ Aucun outil à installer à part Node. On ne touche jamais au HTML.
 4. Regarde la fiche en local : `jeu.html?id=<id>&brouillon` (le `&brouillon` affiche les fiches non publiées).
 5. Pour publier : `"publie": true` + `dates.publication`, relance la vérification, puis envoie sur GitHub.
 
+   Pour programmer l'heure : laisse `"publie": false`, ajoute `"publie_le": "2026-12-23T17:00:00+01:00"` (`+01:00` en hiver, `+02:00` en été) + `dates.publication`, relance la vérification et envoie sur GitHub à l'avance. La fiche apparaît toute seule à l'heure dite. Avant, elle est cachée sur le site mais lisible dans le dépôt, et la page `jeux/<id>/` montre déjà le verdict dans son titre.
+
 **Lien à mettre sous la vidéo :** `https://geekozor.github.io/guide-geekozor/jeux/<id>/`
 (cette page est créée par la vérification, avec le titre et le verdict pour l'aperçu sur les réseaux).
 

@@ -6,6 +6,8 @@ const lien = (url, texte) => /^https?:\/\//.test(url || '') ? `<a href="${esc(ur
 const lire = (url) => fetch(url, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(url); return url.endsWith('.json') ? r.json() : r.text(); });
 const params = new URLSearchParams(location.search);
 const voirBrouillons = params.has('brouillon');
+// Publication programmée : "publie": false + "publie_le" → la fiche apparaît toute seule à l'heure dite
+const estPublie = (j) => j.publie || Date.parse(j.publie_le) <= Date.now();
 
 // ---------- Langue : même clé « langue » que le site des jeux gratuits (même domaine), donc le choix suit d'un site à l'autre ----------
 const memoire = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
@@ -160,7 +162,7 @@ const pages = {
   async accueil() {
     const [config, index] = await Promise.all([lire('data/config.json').then(traduit), lire('data/index.json')]);
     document.title = t('titreAccueil');
-    const jeux = index.filter((j) => j.publie || voirBrouillons);
+    const jeux = index.map((j) => ({ ...j, publie: estPublie(j) })).filter((j) => j.publie || voirBrouillons);
     const liste = document.getElementById('liste'), recherche = document.getElementById('recherche');
     let filtre = 'tous';
     const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -189,6 +191,7 @@ const pages = {
     let config, j;
     try { [config, j] = (await Promise.all([lire('data/config.json'), lire(`data/jeux/${id}.json`)])).map(traduit); }
     catch { zone.innerHTML = `<p>${t('introuvable')}</p>`; return; }
+    j.publie = estPublie(j);
     if (!j.publie && !voirBrouillons) { zone.innerHTML = `<p>${t('nonPubliee')}</p>`; return; }
     document.title = `${j.titre}${EN ? "" : " "}: ${j.statut === 'etoile' ? t('titreEtoiles', j.etoiles) : config.statuts[j.statut]} | Guide Geekozor`;
     const seuils = config.seuils_niveaux;

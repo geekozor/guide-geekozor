@@ -1,0 +1,302 @@
+{
+  "id": "elden-ring",
+  "titre": "Elden Ring",
+  "image": "https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg",
+  "publie": false,
+  "publie_le": "2026-12-23T17:00:00+01:00",
+  "editeur": "Bandai Namco (développement FromSoftware)",
+  "grand_editeur": true,
+  "plateformes": [
+    "PC",
+    "PS5",
+    "PS4",
+    "Xbox Series X|S",
+    "Xbox One",
+    "Switch 2"
+  ],
+  "dates": {
+    "sortie": "2022-02-25",
+    "etat_evalue": "Jeu de base de 2022 sur PC, PlayStation et Xbox, et Tarnished Edition sortie le 28 août 2026 sur Switch 2. Relevés du 15 décembre 2026.",
+    "publication": "2026-12-23"
+  },
+  "prix_standard_eur": 59.99,
+  "statut": "sans_etoile",
+  "etoiles": 0,
+  "type_etoile": null,
+  "distinctions": [],
+  "motifs": [
+    "La boîte Switch 2 ne contient pas le jeu : c'est une carte-clé, qui permet seulement de le télécharger."
+  ],
+  "eliminatoires": {
+    "1_casse": {
+      "statut": "non_constate",
+      "texte": "Sur PS5, une extinction inattendue pouvait empêcher la bonne sauvegarde de la progression. La mise à jour gratuite 1.02.2 a modifié la sauvegarde. La fréquence du problème n'est pas établie. Le disque sans patch présente aussi des quêtes annexes qui ne se déroulent pas correctement, mais DoesItPlay a pu terminer le jeu hors ligne. Ce point n'est pas retenu comme motif.",
+      "preuves": [
+        {
+          "url": "https://en.bandainamcoent.eu/elden-ring/news/message-about-some-performance-issues-elden-ring",
+          "date": "2026-12-15",
+          "note": "Message de Bandai Namco sur les problèmes au lancement"
+        },
+        {
+          "url": "https://www.eldenring.jp/newsdetail/news_detail_220302_1.html",
+          "date": "2026-12-15",
+          "note": "Correctif 1.02.2"
+        },
+        {
+          "url": "https://www.doesitplay.org/game/Elden%20Ring/ps5/Base%20PS5",
+          "date": "2026-12-15",
+          "note": "Test DoesItPlay du disque PS5"
+        }
+      ]
+    },
+    "2_contenu_reserve": {
+      "statut": "non_constate",
+      "texte": "Pas de mode ni de zone du jeu de base identifiés comme réservés à l'édition Deluxe de 2022. Shadow of the Erdtree est une extension sortie en 2024. Les nouvelles classes et pièces d'équipement de la Tarnished Edition sont aussi proposées séparément dans le Tarnished Pack ; ce n'est pas du contenu retiré du jeu de 2022.",
+      "preuves": [
+        {
+          "url": "https://en.bandainamcoent.eu/elden-ring/news/explore-elden-ring-new-narrated-preview-video-along-pre-orders",
+          "date": "2026-12-15",
+          "note": "Éditions de lancement, Bandai Namco"
+        },
+        {
+          "url": "https://www.bandainamcoent.com/news/elden-ring-tarnished-edition-now-available-on-nintendo-switch-2",
+          "date": "2026-12-15",
+          "note": "Tarnished Pack, Bandai Namco"
+        }
+      ]
+    },
+    "3_pay_to_win": {
+      "statut": "non_constate",
+      "texte": "Aucun de ces mécanismes identifié dans le jeu de base.",
+      "preuves": []
+    },
+    "4_boite": {
+      "statut": "constate",
+      "texte": "Switch 2 : la boîte contient une carte-clé. Elle permet de télécharger le jeu, mais ne contient pas ses données. Une fois installé, le solo peut se jouer hors ligne avec la carte insérée. Le disque PS5 de 2022 testé contient, lui, de quoi finir le jeu sans télécharger de patch. Le code de la boîte PC de 2022 n'est pas retenu contre le jeu : le physique n'existe plus vraiment sur PC.",
+      "preuves": [
+        {
+          "url": "https://www.tradergames.fr/fr/nintendo-switch-2/365991-elden-ring-tarnished-edition-switch-2-fr-new-game-key-card-game-in-englishfrancaisdeesit-3391892039443.html",
+          "date": "2026-12-15",
+          "note": "Boîte Switch 2 vendue comme carte-clé, Trader Games"
+        },
+        {
+          "url": "https://www.nintendo.com/fr-fr/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-Cartes-cle-de-jeu-2785635.html",
+          "date": "2026-12-15",
+          "note": "Fonctionnement des cartes-clés, Nintendo"
+        },
+        {
+          "url": "https://www.doesitplay.org/game/Elden%20Ring/ps5/Base%20PS5",
+          "date": "2026-12-15",
+          "note": "Test DoesItPlay du disque PS5"
+        },
+        {
+          "url": "https://en.bandainamcoent.eu/elden-ring/news/explore-elden-ring-new-narrated-preview-video-along-pre-orders",
+          "date": "2026-12-15",
+          "note": "Éditions de 2022, Bandai Namco"
+        }
+      ]
+    },
+    "5_compte": {
+      "statut": "non_constate",
+      "texte": "Pas de connexion pour jouer sur le disque PS5 testé. Sur Switch 2, Internet est indispensable à la première installation de la carte-clé, pas à chaque partie.",
+      "preuves": [
+        {
+          "url": "https://www.doesitplay.org/game/Elden%20Ring/ps5/Base%20PS5",
+          "date": "2026-12-15",
+          "note": "Test DoesItPlay du disque PS5"
+        },
+        {
+          "url": "https://www.nintendo.com/fr-fr/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-Cartes-cle-de-jeu-2785635.html",
+          "date": "2026-12-15",
+          "note": "Fonctionnement des cartes-clés, Nintendo"
+        }
+      ]
+    },
+    "6_serveurs": {
+      "statut": "non_constate",
+      "texte": "Le jeu de base peut se terminer en solo hors ligne. Le verdict ne repose pas sur les services multijoueurs.",
+      "preuves": [
+        {
+          "url": "https://www.doesitplay.org/game/Elden%20Ring/ps5/Base%20PS5",
+          "date": "2026-12-15",
+          "note": "Test DoesItPlay du disque PS5"
+        }
+      ]
+    }
+  },
+  "signalements": [
+    "Prix : 59,99 € pour le standard dématérialisé sur PlayStation ; 69,99 € pour la boîte Switch 2 chez le revendeur consulté.",
+    "Notes manquantes : pas de moyenne presse sur PS4 (une seule critique recensée) ni de moyenne vérifiée sur Xbox One. La note Xbox Series vient de la Series X, sans moyenne Series S distincte.",
+    "Joueurs Xbox : pas de note officielle vérifiée. Un relevé secondaire (TheGameSheet) donne 4,5/5 pour environ 55 600 avis, sans détail par console. Ces notes manquantes ne changent pas le verdict.",
+    "Préservation PC : aucune version officielle autonome sans DRM vérifiée au 15 décembre 2026. L'éditeur renvoie vers Steam, et le code de la boîte PC ne fournit pas d'installateur autonome. Le mode hors ligne de Steam ne prouve pas qu'on puisse réinstaller le jeu sans Steam. Ce point ne change pas le verdict."
+  ],
+  "notes_presse": [
+    {
+      "plateforme": "PC",
+      "source": "Metacritic",
+      "note": 94,
+      "nb_critiques": 63,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "PS5",
+      "source": "Metacritic",
+      "note": 96,
+      "nb_critiques": 93,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "Xbox Series X|S",
+      "source": "Metacritic, Xbox Series X",
+      "note": 96,
+      "nb_critiques": 19,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "Switch 2",
+      "source": "Metacritic, Tarnished Edition",
+      "note": 90,
+      "nb_critiques": 54,
+      "date": "2026-12-15"
+    }
+  ],
+  "notes_joueurs": [
+    {
+      "plateforme": "PC",
+      "source": "Steam (avis en anglais)",
+      "mesure": "94 % positifs",
+      "sur_100": 94,
+      "nb_avis": 441000,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "PS5",
+      "source": "PlayStation Store France (fiche commune PS4/PS5)",
+      "mesure": "4,71/5",
+      "sur_100": 94.2,
+      "nb_avis": 187000,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "PS4",
+      "source": "PlayStation Store France (fiche commune PS4/PS5)",
+      "mesure": "4,71/5",
+      "sur_100": 94.2,
+      "nb_avis": 187000,
+      "date": "2026-12-15"
+    },
+    {
+      "plateforme": "Switch 2",
+      "source": "Metacritic, Tarnished Edition (notes d'utilisateurs, achats non vérifiés)",
+      "mesure": "8,6/10",
+      "sur_100": 86,
+      "nb_avis": 564,
+      "date": "2026-12-15"
+    }
+  ],
+  "historique": [],
+  "offre_actuelle": "Le jeu de base sur PC, PlayStation et Xbox ; le disque PS5 testé permet de le finir hors ligne sans patch. Sur Switch 2, la Tarnished Edition regroupe le jeu, Shadow of the Erdtree et des nouveautés, mais la boîte ne donne qu'une carte-clé et un téléchargement.",
+  "jugement_geekozor": "Zéro étoile au global. Le disque PS5 reste une bonne option si tu veux garder une copie que tu peux réinstaller hors ligne. Mais l'étoile récompense aussi les choix de l'éditeur dans la durée. Si le téléchargement n'est plus disponible un jour, la carte-clé seule ne permettra plus d'installer le jeu sur une autre console.",
+  "teste_personnellement": false,
+  "en": {
+    "editeur": "Bandai Namco (developed by FromSoftware)",
+    "dates": {
+      "etat_evalue": "2022 base game on PC, PlayStation and Xbox, and the Tarnished Edition released on 28 August 2026 on Switch 2. Data checked on 15 December 2026."
+    },
+    "motifs": [
+      "The Switch 2 box doesn't contain the game: it's a game-key card, which only lets you download it."
+    ],
+    "eliminatoires": {
+      "1_casse": {
+        "texte": "On PS5, an unexpected shutdown could prevent progress from being saved properly. The free 1.02.2 update changed how saving works. How often the problem occurred isn't established. The unpatched disc also has side quests that don't play out correctly, but DoesItPlay was able to finish the game offline. This point isn't counted as a reason for the verdict.",
+        "preuves": [
+          {
+            "note": "Bandai Namco message about the launch issues"
+          },
+          {
+            "note": "Update 1.02.2"
+          },
+          {
+            "note": "DoesItPlay test of the PS5 disc"
+          }
+        ]
+      },
+      "2_contenu_reserve": {
+        "texte": "No base-game mode or area identified as exclusive to the 2022 Deluxe Edition. Shadow of the Erdtree is an expansion released in 2024. The Tarnished Edition's new classes and equipment are also sold separately in the Tarnished Pack; this isn't content removed from the 2022 game.",
+        "preuves": [
+          {
+            "note": "Launch editions, Bandai Namco"
+          },
+          {
+            "note": "Tarnished Pack, Bandai Namco"
+          }
+        ]
+      },
+      "3_pay_to_win": {
+        "texte": "None of these mechanics identified in the base game."
+      },
+      "4_boite": {
+        "texte": "Switch 2: the box contains a game-key card. It lets you download the game but doesn't hold its data. Once installed, single-player can be played offline with the card inserted. The 2022 PS5 disc that was tested, on the other hand, has what you need to finish the game without downloading a patch. The code in the 2022 PC box isn't held against the game: physical releases barely exist on PC any more.",
+        "preuves": [
+          {
+            "note": "Switch 2 box sold as a game-key card, Trader Games"
+          },
+          {
+            "note": "How game-key cards work, Nintendo"
+          },
+          {
+            "note": "DoesItPlay test of the PS5 disc"
+          },
+          {
+            "note": "2022 editions, Bandai Namco"
+          }
+        ]
+      },
+      "5_compte": {
+        "texte": "No connection needed to play from the tested PS5 disc. On Switch 2, internet access is essential for the first installation of the game-key card, not for every session.",
+        "preuves": [
+          {
+            "note": "DoesItPlay test of the PS5 disc"
+          },
+          {
+            "note": "How game-key cards work, Nintendo"
+          }
+        ]
+      },
+      "6_serveurs": {
+        "texte": "The base game can be finished solo and offline. The verdict doesn't rest on the multiplayer services.",
+        "preuves": [
+          {
+            "note": "DoesItPlay test of the PS5 disc"
+          }
+        ]
+      }
+    },
+    "signalements": [
+      "Price: €59.99 for the digital standard edition on PlayStation; €69.99 for the Switch 2 box at the retailer checked.",
+      "Missing scores: no critic average on PS4 (only one review listed) and no verified average on Xbox One. The Xbox Series score is for Series X, with no separate Series S average.",
+      "Xbox players: no verified official rating. A secondary source (TheGameSheet) gives 4.5/5 from about 55,600 ratings, with no breakdown by console. These missing scores don't change the verdict.",
+      "PC preservation: no official standalone DRM-free version verified as of 15 December 2026. The publisher points to Steam, and the code in the PC box doesn't provide a standalone installer. Steam's offline mode doesn't prove the game can be reinstalled without Steam. This point doesn't change the verdict."
+    ],
+    "notes_joueurs": [
+      {
+        "source": "Steam (English-language reviews)",
+        "mesure": "94% positive"
+      },
+      {
+        "source": "PlayStation Store France (shared PS4/PS5 page)",
+        "mesure": "4.71/5"
+      },
+      {
+        "source": "PlayStation Store France (shared PS4/PS5 page)",
+        "mesure": "4.71/5"
+      },
+      {
+        "source": "Metacritic, Tarnished Edition (user scores, purchases not verified)",
+        "mesure": "8.6/10"
+      }
+    ],
+    "offre_actuelle": "The base game on PC, PlayStation and Xbox; the tested PS5 disc lets you finish it offline without a patch. On Switch 2, the Tarnished Edition bundles the game, Shadow of the Erdtree and new additions, but the box only gives you a game-key card and a download.",
+    "jugement_geekozor": "Zero stars overall. The PS5 disc is still a good option if you want to keep a copy you can reinstall offline. But the star also rewards the publisher's choices over time. If the download is no longer available one day, the game-key card alone won't let you install the game on another console."
+  }
+}

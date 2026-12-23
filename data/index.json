@@ -12,6 +12,17 @@
     "publie": true
   },
   {
+    "id": "elden-ring",
+    "titre": "Elden Ring",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg",
+    "statut": "sans_etoile",
+    "distinctions": [],
+    "etoiles": 0,
+    "type_etoile": null,
+    "publie": false,
+    "publie_le": "2026-12-23T17:00:00+01:00"
+  },
+  {
     "id": "gta-6",
     "titre": "Grand Theft Auto VI",
     "image": "images/gta-6.jpg",

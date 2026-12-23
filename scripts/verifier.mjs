@@ -25,7 +25,9 @@ export function verifier(j, fichier) {
   if (!etoile && j.type_etoile) pb.push(`statut "${j.statut}" mais type_etoile = ${j.type_etoile}`);
   if (j.statut === 'sans_etoile' && !j.motifs?.length) pb.push('sans étoile : il faut au moins un motif');
   if (typeof j.prix_standard_eur !== 'number') pb.push('prix_standard_eur manquant');
-  if (j.publie && !j.dates?.publication) pb.push('fiche publiée sans date de publication');
+  if ((j.publie || j.publie_le) && !j.dates?.publication) pb.push('fiche publiée ou programmée sans date de publication');
+  // Le fuseau est obligatoire : sans lui, l'heure dépendrait du pays du visiteur
+  if (j.publie_le && !(/T.*(Z|[+-]\d\d:\d\d)$/.test(j.publie_le) && Date.parse(j.publie_le))) pb.push('publie_le : date invalide (attendu : 2026-12-23T17:00:00+01:00)');
   for (const d of j.distinctions || []) if (!(d in config.distinctions)) pb.push(`distinction inconnue : ${d}`);
   if (j.image && !/^(https:\/\/|images\/[\w.-]+$)/.test(j.image)) pb.push('image : adresse https ou fichier images/ attendu');
   if (j.distinctions?.includes('bon_plan') && !etoile) pb.push('Bon Plan réservé aux jeux étoilés');
@@ -94,11 +96,11 @@ for (const f of fichiers) {
   try { j = lireJson('data/jeux/' + f); } catch (e) { console.log(`❌ ${f} : JSON invalide (${e.message})`); erreurs++; continue; }
   const pb = verifier(j, f);
   // Rappel seulement, sans bloquer : sans bloc "en", la fiche s'affiche en français sur l'onglet EN
-  const etat = (j.publie ? 'publié' : 'brouillon') + (j.en ? '' : ', pas encore traduite en anglais');
+  const etat = (j.publie ? 'publié' : j.publie_le ? `programmé : ${j.publie_le}` : 'brouillon') + (j.en ? '' : ', pas encore traduite en anglais');
   console.log(pb.length ? `⚠️  ${f} (${etat})\n   - ${pb.join('\n   - ')}` : `✅ ${f} (${etat})`);
-  if (j.publie) erreurs += pb.length;
-  index.push({ id: j.id, titre: j.titre, image: j.image || null, statut: j.statut, distinctions: j.distinctions || [], etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie });
-  if (j.publie) {
+  if (j.publie || j.publie_le) erreurs += pb.length;
+  index.push({ id: j.id, titre: j.titre, image: j.image || null, statut: j.statut, distinctions: j.distinctions || [], etoiles: j.etoiles || 0, type_etoile: j.type_etoile || null, publie: !!j.publie, ...(j.publie_le && { publie_le: j.publie_le }) });
+  if (j.publie || j.publie_le) {
     mkdirSync(join(racine, 'jeux', j.id), { recursive: true });
     writeFileSync(join(racine, 'jeux', j.id, 'index.html'), pagePartage(j));
   }
